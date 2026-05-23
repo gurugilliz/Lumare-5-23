@@ -1,0 +1,10 @@
+{
+  "composite_score": 67.0,
+  "signal_label": "LONG",
+  "score": null,
+  "grade": "B",
+  "entry": 710.14,
+  "stop": 692.62,
+  "target": 745.18,
+  "confidence": 77.0
+}

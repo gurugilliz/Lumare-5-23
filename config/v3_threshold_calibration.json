@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-04-18",
+  "source": "data/labeled/calibration_report.json",
+  "n_bars_analyzed": 20058,
+  "ticker_universe_size": 20,
+  "period": "5y",
+  "rationale": "Fixed thresholds (65/78/80) were above the 99th-percentile observed score (50.3), so STRONG/LONG signals essentially never fired. Thresholds below are fit to score quantiles observed across the universe. Measured positive edge: trend_long at score>=44 shows +4.8pp hit-rate lift over base.",
+  "score_distribution": {
+    "p50": 20.6,
+    "p75": 30.3,
+    "p90": 39.0,
+    "p95": 43.8,
+    "p99": 50.3,
+    "max": 65.0
+  },
+  "signal_thresholds": {
+    "strong": 50.0,
+    "standard": 44.0,
+    "watch": 30.0,
+    "no_trade_below": 30.0
+  },
+  "grade_thresholds": {
+    "A+": 50.0,
+    "A":  47.0,
+    "A-": 44.0,
+    "B+": 41.0,
+    "B":  39.0,
+    "B-": 35.0,
+    "C+": 30.0,
+    "C":  25.0,
+    "D":  20.0,
+    "F":   0.0
+  },
+  "measured_edge": {
+    "trend_long":     {"threshold": 44.0, "n": 997,  "hit_rate": 0.492, "base": 0.445, "edge": 0.048},
+    "reversion_long": {"threshold": 44.0, "n": 1011, "hit_rate": 0.489, "base": 0.465, "edge": 0.024},
+    "breakout_long":  {"threshold": 44.0, "n": 1002, "hit_rate": 0.270, "base": 0.240, "edge": 0.029}
+  },
+  "notes": "Scalp playbook (5bar/0.5xATR/0.75xATR) showed no edge at any threshold. Short playbooks generally weaker than long. v3 engine has measurable but small edge on long-side trend/reversion/breakout when thresholds are calibrated to its actual output distribution."
+}

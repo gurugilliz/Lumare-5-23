@@ -1,0 +1,46 @@
+{
+  "enabled": true,
+  "subscriptions": {
+    "order.filled": [
+      "discord",
+      "stdout",
+      "audit"
+    ],
+    "order.rejected": [
+      "discord",
+      "stdout",
+      "audit"
+    ],
+    "signal.fired": [
+      "discord",
+      "audit"
+    ],
+    "signal.executed": [
+      "discord",
+      "sms",
+      "stdout",
+      "audit"
+    ],
+    "regime.changed": [
+      "audit"
+    ],
+    "rail.breached": [
+      "discord",
+      "sms",
+      "stdout",
+      "audit"
+    ],
+    "tv.alert": [
+      "discord",
+      "audit"
+    ],
+    "system.error": [
+      "discord",
+      "stdout",
+      "audit"
+    ]
+  },
+  "quiet_hours_utc": null,
+  "rate_limit_per_minute": 30,
+  "notes": "Subscribe event types to channel names. Channels are: discord, sms, stdout, audit."
+}

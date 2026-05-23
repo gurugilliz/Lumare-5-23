@@ -1,0 +1,30 @@
+reference:
+  price_above_200sma:
+    A+: 0.729753
+    B: 0.434054
+    forward_return_window_days: 10
+    calibration:
+      sample_size: 11914
+      date_range:
+      - '2021-01-04'
+      - '2024-12-31'
+      realized_forward_return_by_grade:
+        A+: 0.038822
+        B: 0.013206
+        D: 0.012142
+      monotonicity_check: PASSED
+longterm:
+  piotroski_f_score:
+    A+: 0.950663
+    B: 0.763177
+    forward_return_window_days: 60
+    calibration:
+      sample_size: 11760
+      date_range:
+      - '2022-01-03'
+      - '2024-12-31'
+      realized_forward_return_by_grade:
+        A+: 0.130273
+        B: 0.089305
+        D: 0.054089
+      monotonicity_check: PASSED

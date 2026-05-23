@@ -1,0 +1,352 @@
+{
+  "generated_at": "2026-04-18T16:49:15.632346+00:00",
+  "rule_config": {
+    "require_stage_2": true,
+    "require_bull_stack": true,
+    "require_cmf_positive": true,
+    "min_volume_ratio": 1.0,
+    "avoid_td9_count": 8,
+    "avoid_bearish_divergence": true,
+    "avoid_rsi_above": 75.0,
+    "avoid_volume_below": 0.8,
+    "trail_atr_mult": 6.0,
+    "max_hold_days": 45,
+    "scale_out_r_mult": 2.0,
+    "time_profit_days": 15,
+    "scale_out_fraction": 0.5
+  },
+  "claimed_performance": {
+    "wr": 0.734,
+    "pf": 4.25,
+    "return_pct": 779,
+    "trades": 86
+  },
+  "pooled": {
+    "n_trades": 355,
+    "win_rate": 0.8028,
+    "profit_factor": 1.585,
+    "avg_win_pct": 0.04328,
+    "avg_loss_pct": -0.1112,
+    "compounded_return_pct": 22.5567,
+    "sharpe_rough": 0.544,
+    "avg_hold_days": 18.6,
+    "exit_reasons": {
+      "time_profit": 285,
+      "trail_stop": 56,
+      "max_hold": 14
+    }
+  },
+  "per_ticker": {
+    "AAPL": {
+      "n_trades": 11,
+      "win_rate": 0.7273,
+      "profit_factor": 1.024,
+      "avg_win_pct": 0.03926,
+      "avg_loss_pct": -0.10228,
+      "compounded_return_pct": -0.0218,
+      "sharpe_rough": 0.033,
+      "avg_hold_days": 18.0,
+      "exit_reasons": {
+        "time_profit": 8,
+        "trail_stop": 3
+      },
+      "n_entry_signals": 33
+    },
+    "AMZN": {
+      "n_trades": 14,
+      "win_rate": 0.7857,
+      "profit_factor": 1.363,
+      "avg_win_pct": 0.04063,
+      "avg_loss_pct": -0.10928,
+      "compounded_return_pct": 0.0891,
+      "sharpe_rough": 0.478,
+      "avg_hold_days": 15.9,
+      "exit_reasons": {
+        "time_profit": 11,
+        "trail_stop": 3
+      },
+      "n_entry_signals": 47
+    },
+    "BTC_USD": {
+      "n_trades": 23,
+      "win_rate": 0.7391,
+      "profit_factor": 1.143,
+      "avg_win_pct": 0.05208,
+      "avg_loss_pct": -0.12912,
+      "compounded_return_pct": 0.0039,
+      "sharpe_rough": 0.165,
+      "avg_hold_days": 22.4,
+      "exit_reasons": {
+        "time_profit": 17,
+        "max_hold": 3,
+        "trail_stop": 3
+      },
+      "n_entry_signals": 92
+    },
+    "DIA": {
+      "n_trades": 23,
+      "win_rate": 0.913,
+      "profit_factor": 2.649,
+      "avg_win_pct": 0.01515,
+      "avg_loss_pct": -0.06006,
+      "compounded_return_pct": 0.2097,
+      "sharpe_rough": 1.381,
+      "avg_hold_days": 15.9,
+      "exit_reasons": {
+        "time_profit": 21,
+        "trail_stop": 2
+      },
+      "n_entry_signals": 83
+    },
+    "ETH_USD": {
+      "n_trades": 14,
+      "win_rate": 0.7857,
+      "profit_factor": 1.446,
+      "avg_win_pct": 0.05771,
+      "avg_loss_pct": -0.14639,
+      "compounded_return_pct": 0.1282,
+      "sharpe_rough": 0.447,
+      "avg_hold_days": 21.3,
+      "exit_reasons": {
+        "time_profit": 11,
+        "max_hold": 2,
+        "trail_stop": 1
+      },
+      "n_entry_signals": 67
+    },
+    "GLD": {
+      "n_trades": 22,
+      "win_rate": 0.7727,
+      "profit_factor": 1.555,
+      "avg_win_pct": 0.03234,
+      "avg_loss_pct": -0.07072,
+      "compounded_return_pct": 0.1753,
+      "sharpe_rough": 0.602,
+      "avg_hold_days": 17.5,
+      "exit_reasons": {
+        "time_profit": 17,
+        "trail_stop": 4,
+        "max_hold": 1
+      },
+      "n_entry_signals": 68
+    },
+    "GOOGL": {
+      "n_trades": 17,
+      "win_rate": 0.6471,
+      "profit_factor": 1.349,
+      "avg_win_pct": 0.07236,
+      "avg_loss_pct": -0.09831,
+      "compounded_return_pct": 0.139,
+      "sharpe_rough": 0.482,
+      "avg_hold_days": 16.8,
+      "exit_reasons": {
+        "trail_stop": 6,
+        "time_profit": 11
+      },
+      "n_entry_signals": 52
+    },
+    "IWM": {
+      "n_trades": 16,
+      "win_rate": 0.875,
+      "profit_factor": 1.443,
+      "avg_win_pct": 0.02075,
+      "avg_loss_pct": -0.10065,
+      "compounded_return_pct": 0.0747,
+      "sharpe_rough": 0.435,
+      "avg_hold_days": 18.9,
+      "exit_reasons": {
+        "trail_stop": 2,
+        "time_profit": 14
+      },
+      "n_entry_signals": 50
+    },
+    "META": {
+      "n_trades": 17,
+      "win_rate": 0.9412,
+      "profit_factor": 6.226,
+      "avg_win_pct": 0.06152,
+      "avg_loss_pct": -0.15809,
+      "compounded_return_pct": 1.1348,
+      "sharpe_rough": 2.38,
+      "avg_hold_days": 16.1,
+      "exit_reasons": {
+        "time_profit": 16,
+        "trail_stop": 1
+      },
+      "n_entry_signals": 41
+    },
+    "MSFT": {
+      "n_trades": 14,
+      "win_rate": 0.8571,
+      "profit_factor": 1.228,
+      "avg_win_pct": 0.02157,
+      "avg_loss_pct": -0.10539,
+      "compounded_return_pct": 0.0302,
+      "sharpe_rough": 0.232,
+      "avg_hold_days": 20.5,
+      "exit_reasons": {
+        "trail_stop": 2,
+        "time_profit": 12
+      },
+      "n_entry_signals": 48
+    },
+    "NVDA": {
+      "n_trades": 21,
+      "win_rate": 0.9048,
+      "profit_factor": 3.271,
+      "avg_win_pct": 0.09414,
+      "avg_loss_pct": -0.27347,
+      "compounded_return_pct": 1.6198,
+      "sharpe_rough": 1.38,
+      "avg_hold_days": 18.0,
+      "exit_reasons": {
+        "trail_stop": 2,
+        "time_profit": 19
+      },
+      "n_entry_signals": 64
+    },
+    "QQQ": {
+      "n_trades": 25,
+      "win_rate": 0.92,
+      "profit_factor": 6.139,
+      "avg_win_pct": 0.03121,
+      "avg_loss_pct": -0.05846,
+      "compounded_return_pct": 0.7799,
+      "sharpe_rough": 2.342,
+      "avg_hold_days": 18.1,
+      "exit_reasons": {
+        "trail_stop": 1,
+        "time_profit": 23,
+        "max_hold": 1
+      },
+      "n_entry_signals": 88
+    },
+    "SOXL": {
+      "n_trades": 12,
+      "win_rate": 0.6667,
+      "profit_factor": 1.099,
+      "avg_win_pct": 0.13865,
+      "avg_loss_pct": -0.25235,
+      "compounded_return_pct": -0.1698,
+      "sharpe_rough": 0.136,
+      "avg_hold_days": 20.2,
+      "exit_reasons": {
+        "time_profit": 8,
+        "trail_stop": 3,
+        "max_hold": 1
+      },
+      "n_entry_signals": 54
+    },
+    "SPY": {
+      "n_trades": 27,
+      "win_rate": 0.8889,
+      "profit_factor": 3.304,
+      "avg_win_pct": 0.0222,
+      "avg_loss_pct": -0.05376,
+      "compounded_return_pct": 0.4315,
+      "sharpe_rough": 1.901,
+      "avg_hold_days": 16.6,
+      "exit_reasons": {
+        "time_profit": 24,
+        "trail_stop": 3
+      },
+      "n_entry_signals": 95
+    },
+    "TLT": {
+      "n_trades": 6,
+      "win_rate": 0.3333,
+      "profit_factor": 0.093,
+      "avg_win_pct": 0.00913,
+      "avg_loss_pct": -0.04899,
+      "compounded_return_pct": -0.1682,
+      "sharpe_rough": -2.53,
+      "avg_hold_days": 24.5,
+      "exit_reasons": {
+        "trail_stop": 3,
+        "time_profit": 2,
+        "max_hold": 1
+      },
+      "n_entry_signals": 14
+    },
+    "TSLA": {
+      "n_trades": 14,
+      "win_rate": 0.6429,
+      "profit_factor": 0.681,
+      "avg_win_pct": 0.07891,
+      "avg_loss_pct": -0.20844,
+      "compounded_return_pct": -0.4128,
+      "sharpe_rough": -0.465,
+      "avg_hold_days": 23.4,
+      "exit_reasons": {
+        "time_profit": 9,
+        "trail_stop": 4,
+        "max_hold": 1
+      },
+      "n_entry_signals": 52
+    },
+    "XLE": {
+      "n_trades": 21,
+      "win_rate": 0.7143,
+      "profit_factor": 1.066,
+      "avg_win_pct": 0.04211,
+      "avg_loss_pct": -0.09876,
+      "compounded_return_pct": -0.0199,
+      "sharpe_rough": 0.09,
+      "avg_hold_days": 18.8,
+      "exit_reasons": {
+        "time_profit": 15,
+        "trail_stop": 5,
+        "max_hold": 1
+      },
+      "n_entry_signals": 60
+    },
+    "XLF": {
+      "n_trades": 21,
+      "win_rate": 0.8095,
+      "profit_factor": 1.443,
+      "avg_win_pct": 0.02297,
+      "avg_loss_pct": -0.06768,
+      "compounded_return_pct": 0.1063,
+      "sharpe_rough": 0.489,
+      "avg_hold_days": 18.7,
+      "exit_reasons": {
+        "trail_stop": 3,
+        "time_profit": 17,
+        "max_hold": 1
+      },
+      "n_entry_signals": 84
+    },
+    "XLK": {
+      "n_trades": 23,
+      "win_rate": 0.913,
+      "profit_factor": 7.323,
+      "avg_win_pct": 0.03916,
+      "avg_loss_pct": -0.05615,
+      "compounded_return_pct": 0.9785,
+      "sharpe_rough": 2.922,
+      "avg_hold_days": 17.3,
+      "exit_reasons": {
+        "time_profit": 21,
+        "trail_stop": 2
+      },
+      "n_entry_signals": 76
+    },
+    "XLV": {
+      "n_trades": 14,
+      "win_rate": 0.6429,
+      "profit_factor": 0.526,
+      "avg_win_pct": 0.01481,
+      "avg_loss_pct": -0.05066,
+      "compounded_return_pct": -0.1216,
+      "sharpe_rough": -0.834,
+      "avg_hold_days": 19.6,
+      "exit_reasons": {
+        "trail_stop": 3,
+        "max_hold": 2,
+        "time_profit": 9
+      },
+      "n_entry_signals": 55
+    }
+  },
+  "n_tickers": 20
+}

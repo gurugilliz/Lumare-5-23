@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-04-18T16:21:01.814892+00:00",
+  "ticker_universe": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "TLT",
+    "GLD",
+    "DIA",
+    "XLE",
+    "XLK",
+    "BTC-USD"
+  ],
+  "n_bars_analyzed": 11875,
+  "default_confirmation_bars": 3,
+  "confirmation_bars_map": {
+    "RISK_ON->TREND": 2,
+    "TREND->RISK_ON": 3,
+    "RISK_ON->RANGE": 4,
+    "RANGE->RISK_ON": 4,
+    "TREND->CHAOTIC": 3,
+    "CHAOTIC->TREND": 4,
+    "TREND->EXPANSION": 5,
+    "EXPANSION->TREND": 3,
+    "RISK_ON->CHAOTIC": 4,
+    "CHAOTIC->RISK_ON": 5,
+    "CHAOTIC->RANGE": 5,
+    "RISK_ON->EXPANSION": 5,
+    "CHAOTIC->EXPANSION": 5,
+    "EXPANSION->CHAOTIC": 2,
+    "EXPANSION->RISK_ON": 1,
+    "RANGE->CHAOTIC": 5
+  },
+  "transition_counts": {
+    "RISK_ON->TREND": 165,
+    "TREND->RISK_ON": 158,
+    "RISK_ON->RANGE": 96,
+    "RANGE->RISK_ON": 102,
+    "TREND->CHAOTIC": 144,
+    "CHAOTIC->TREND": 136,
+    "TREND->EXPANSION": 78,
+    "EXPANSION->TREND": 80,
+    "RISK_ON->CHAOTIC": 74,
+    "CHAOTIC->RISK_ON": 79,
+    "CHAOTIC->RANGE": 8,
+    "RISK_ON->EXPANSION": 6,
+    "CHAOTIC->EXPANSION": 5,
+    "EXPANSION->CHAOTIC": 8,
+    "EXPANSION->RISK_ON": 1,
+    "RANGE->CHAOTIC": 2
+  },
+  "fallback_norms": {
+    "adx": 52.37158280707757,
+    "volume_ratio": 1.4290926999703546
+  },
+  "notes": "Fitted from 5y 1d bars. Persistence K=5, N in [1,7]. Macro features held at defaults during calibration."
+}

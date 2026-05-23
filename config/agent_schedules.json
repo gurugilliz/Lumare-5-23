@@ -1,0 +1,30 @@
+{
+  "enabled": false,
+  "notes": "Scheduled agent runs. Each schedule fires its agent via the same tool-using loop /api/agent/strategy uses. Output is parsed for CRITICAL / ELEVATED severity markers; findings at those levels fire an AGENT_ALERT event through the notifications engine (Discord / SMS / audit). Routine info-level findings are audit-only \u2014 no push spam.",
+  "schedules": [
+    {
+      "id": "morning-risk-check",
+      "agent_id": "risk-monitor",
+      "interval_minutes": 45,
+      "prompt": "Full risk audit. Report any CRITICAL positions-at-stop, daily-loss-cap risk, or correlation spikes.",
+      "enabled": false,
+      "quiet_hours_utc": null
+    },
+    {
+      "id": "setup-hunt",
+      "agent_id": "market-scanner",
+      "interval_minutes": 30,
+      "prompt": "Scan every position for developing setups. Flag any A+ or urgency-5 situations.",
+      "enabled": false,
+      "quiet_hours_utc": null
+    },
+    {
+      "id": "daily-orchestrator",
+      "agent_id": "orchestrator",
+      "interval_minutes": 240,
+      "prompt": "Give me a daily executive summary: best trade right now, biggest portfolio risk, any CRITICAL findings.",
+      "enabled": false,
+      "quiet_hours_utc": null
+    }
+  ]
+}

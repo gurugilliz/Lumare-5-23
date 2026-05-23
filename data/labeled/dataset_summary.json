@@ -1,0 +1,989 @@
+{
+  "generated_at": "2026-04-18T16:26:37.430457+00:00",
+  "period": "5y",
+  "interval": "1d",
+  "directions": [
+    "long",
+    "short"
+  ],
+  "playbook_definitions": {
+    "trend": {
+      "name": "trend",
+      "n_bars": 20,
+      "k_target": 2.0,
+      "s_stop": 1.5
+    },
+    "reversion": {
+      "name": "reversion",
+      "n_bars": 5,
+      "k_target": 1.0,
+      "s_stop": 1.0
+    },
+    "breakout": {
+      "name": "breakout",
+      "n_bars": 10,
+      "k_target": 2.5,
+      "s_stop": 1.2
+    }
+  },
+  "per_ticker": [
+    {
+      "ticker": "SPY",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 565,
+          "losses": 671,
+          "base_rate": 0.4571
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 467,
+          "losses": 769,
+          "base_rate": 0.3778
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 589,
+          "losses": 662,
+          "base_rate": 0.4708
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 504,
+          "losses": 747,
+          "base_rate": 0.4029
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 294,
+          "losses": 952,
+          "base_rate": 0.236
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 294,
+          "losses": 952,
+          "base_rate": 0.236
+        }
+      }
+    },
+    {
+      "ticker": "QQQ",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 558,
+          "losses": 678,
+          "base_rate": 0.4515
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 461,
+          "losses": 775,
+          "base_rate": 0.373
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 598,
+          "losses": 653,
+          "base_rate": 0.478
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 528,
+          "losses": 723,
+          "base_rate": 0.4221
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 299,
+          "losses": 947,
+          "base_rate": 0.24
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 279,
+          "losses": 967,
+          "base_rate": 0.2239
+        }
+      }
+    },
+    {
+      "ticker": "IWM",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 503,
+          "losses": 733,
+          "base_rate": 0.407
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 503,
+          "losses": 733,
+          "base_rate": 0.407
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 564,
+          "losses": 687,
+          "base_rate": 0.4508
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 549,
+          "losses": 702,
+          "base_rate": 0.4388
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 258,
+          "losses": 988,
+          "base_rate": 0.2071
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 277,
+          "losses": 969,
+          "base_rate": 0.2223
+        }
+      }
+    },
+    {
+      "ticker": "DIA",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 558,
+          "losses": 678,
+          "base_rate": 0.4515
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 475,
+          "losses": 761,
+          "base_rate": 0.3843
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 588,
+          "losses": 663,
+          "base_rate": 0.47
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 516,
+          "losses": 735,
+          "base_rate": 0.4125
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 273,
+          "losses": 973,
+          "base_rate": 0.2191
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 264,
+          "losses": 982,
+          "base_rate": 0.2119
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 568,
+          "losses": 668,
+          "base_rate": 0.4595
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 439,
+          "losses": 797,
+          "base_rate": 0.3552
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 608,
+          "losses": 643,
+          "base_rate": 0.486
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 525,
+          "losses": 726,
+          "base_rate": 0.4197
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 366,
+          "losses": 880,
+          "base_rate": 0.2937
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 242,
+          "losses": 1004,
+          "base_rate": 0.1942
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 572,
+          "losses": 664,
+          "base_rate": 0.4628
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 456,
+          "losses": 780,
+          "base_rate": 0.3689
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 599,
+          "losses": 652,
+          "base_rate": 0.4788
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 500,
+          "losses": 751,
+          "base_rate": 0.3997
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 332,
+          "losses": 914,
+          "base_rate": 0.2665
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 270,
+          "losses": 976,
+          "base_rate": 0.2167
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 558,
+          "losses": 678,
+          "base_rate": 0.4515
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 469,
+          "losses": 767,
+          "base_rate": 0.3794
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 587,
+          "losses": 664,
+          "base_rate": 0.4692
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 525,
+          "losses": 726,
+          "base_rate": 0.4197
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 293,
+          "losses": 953,
+          "base_rate": 0.2352
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 255,
+          "losses": 991,
+          "base_rate": 0.2047
+        }
+      }
+    },
+    {
+      "ticker": "SOXL",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 544,
+          "losses": 692,
+          "base_rate": 0.4401
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 485,
+          "losses": 751,
+          "base_rate": 0.3924
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 590,
+          "losses": 661,
+          "base_rate": 0.4716
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 534,
+          "losses": 717,
+          "base_rate": 0.4269
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 301,
+          "losses": 945,
+          "base_rate": 0.2416
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 251,
+          "losses": 995,
+          "base_rate": 0.2014
+        }
+      }
+    },
+    {
+      "ticker": "TLT",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 482,
+          "losses": 754,
+          "base_rate": 0.39
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 559,
+          "losses": 677,
+          "base_rate": 0.4523
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 548,
+          "losses": 703,
+          "base_rate": 0.438
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 600,
+          "losses": 651,
+          "base_rate": 0.4796
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 274,
+          "losses": 972,
+          "base_rate": 0.2199
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 329,
+          "losses": 917,
+          "base_rate": 0.264
+        }
+      }
+    },
+    {
+      "ticker": "GLD",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 661,
+          "losses": 575,
+          "base_rate": 0.5348
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 383,
+          "losses": 853,
+          "base_rate": 0.3099
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 654,
+          "losses": 597,
+          "base_rate": 0.5228
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 480,
+          "losses": 771,
+          "base_rate": 0.3837
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 420,
+          "losses": 826,
+          "base_rate": 0.3371
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 226,
+          "losses": 1020,
+          "base_rate": 0.1814
+        }
+      }
+    },
+    {
+      "ticker": "XLE",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 576,
+          "losses": 660,
+          "base_rate": 0.466
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 428,
+          "losses": 808,
+          "base_rate": 0.3463
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 633,
+          "losses": 618,
+          "base_rate": 0.506
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 482,
+          "losses": 769,
+          "base_rate": 0.3853
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 337,
+          "losses": 909,
+          "base_rate": 0.2705
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 242,
+          "losses": 1004,
+          "base_rate": 0.1942
+        }
+      }
+    },
+    {
+      "ticker": "XLK",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 556,
+          "losses": 680,
+          "base_rate": 0.4498
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 482,
+          "losses": 754,
+          "base_rate": 0.39
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 601,
+          "losses": 650,
+          "base_rate": 0.4804
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 525,
+          "losses": 726,
+          "base_rate": 0.4197
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 314,
+          "losses": 932,
+          "base_rate": 0.252
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 290,
+          "losses": 956,
+          "base_rate": 0.2327
+        }
+      }
+    },
+    {
+      "ticker": "XLF",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 561,
+          "losses": 675,
+          "base_rate": 0.4539
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 473,
+          "losses": 763,
+          "base_rate": 0.3827
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 612,
+          "losses": 639,
+          "base_rate": 0.4892
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 503,
+          "losses": 748,
+          "base_rate": 0.4021
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 300,
+          "losses": 946,
+          "base_rate": 0.2408
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 266,
+          "losses": 980,
+          "base_rate": 0.2135
+        }
+      }
+    },
+    {
+      "ticker": "XLV",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 500,
+          "losses": 736,
+          "base_rate": 0.4045
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 499,
+          "losses": 737,
+          "base_rate": 0.4037
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 580,
+          "losses": 671,
+          "base_rate": 0.4636
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 552,
+          "losses": 699,
+          "base_rate": 0.4412
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 273,
+          "losses": 973,
+          "base_rate": 0.2191
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 266,
+          "losses": 980,
+          "base_rate": 0.2135
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 590,
+          "losses": 646,
+          "base_rate": 0.4773
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 423,
+          "losses": 813,
+          "base_rate": 0.3422
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 596,
+          "losses": 655,
+          "base_rate": 0.4764
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 518,
+          "losses": 733,
+          "base_rate": 0.4141
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 332,
+          "losses": 914,
+          "base_rate": 0.2665
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 252,
+          "losses": 994,
+          "base_rate": 0.2022
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 515,
+          "losses": 721,
+          "base_rate": 0.4167
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 509,
+          "losses": 727,
+          "base_rate": 0.4118
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 560,
+          "losses": 691,
+          "base_rate": 0.4476
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 573,
+          "losses": 678,
+          "base_rate": 0.458
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 287,
+          "losses": 959,
+          "base_rate": 0.2303
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 299,
+          "losses": 947,
+          "base_rate": 0.24
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 556,
+          "losses": 680,
+          "base_rate": 0.4498
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 445,
+          "losses": 791,
+          "base_rate": 0.36
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 551,
+          "losses": 700,
+          "base_rate": 0.4404
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 545,
+          "losses": 706,
+          "base_rate": 0.4357
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 280,
+          "losses": 966,
+          "base_rate": 0.2247
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 243,
+          "losses": 1003,
+          "base_rate": 0.195
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1256,
+      "first_bar": "2021-04-19T00:00:00-04:00",
+      "last_bar": "2026-04-17T00:00:00-04:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1236,
+          "wins": 553,
+          "losses": 683,
+          "base_rate": 0.4474
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1236,
+          "wins": 467,
+          "losses": 769,
+          "base_rate": 0.3778
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1251,
+          "wins": 589,
+          "losses": 662,
+          "base_rate": 0.4708
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1251,
+          "wins": 536,
+          "losses": 715,
+          "base_rate": 0.4285
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1246,
+          "wins": 299,
+          "losses": 947,
+          "base_rate": 0.24
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1246,
+          "wins": 248,
+          "losses": 998,
+          "base_rate": 0.199
+        }
+      }
+    },
+    {
+      "ticker": "BTC-USD",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1827,
+      "first_bar": "2021-04-18T00:00:00+00:00",
+      "last_bar": "2026-04-18T00:00:00+00:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1807,
+          "wins": 707,
+          "losses": 1100,
+          "base_rate": 0.3913
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1807,
+          "wins": 640,
+          "losses": 1167,
+          "base_rate": 0.3542
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1822,
+          "wins": 747,
+          "losses": 1075,
+          "base_rate": 0.41
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1822,
+          "wins": 723,
+          "losses": 1099,
+          "base_rate": 0.3968
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1817,
+          "wins": 374,
+          "losses": 1443,
+          "base_rate": 0.2058
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1817,
+          "wins": 341,
+          "losses": 1476,
+          "base_rate": 0.1877
+        }
+      }
+    },
+    {
+      "ticker": "ETH-USD",
+      "period": "5y",
+      "interval": "1d",
+      "n_bars": 1827,
+      "first_bar": "2021-04-18T00:00:00+00:00",
+      "last_bar": "2026-04-18T00:00:00+00:00",
+      "labels": {
+        "label_trend_long": {
+          "resolvable_bars": 1807,
+          "wins": 721,
+          "losses": 1086,
+          "base_rate": 0.399
+        },
+        "label_trend_short": {
+          "resolvable_bars": 1807,
+          "wins": 686,
+          "losses": 1121,
+          "base_rate": 0.3796
+        },
+        "label_reversion_long": {
+          "resolvable_bars": 1822,
+          "wins": 742,
+          "losses": 1080,
+          "base_rate": 0.4072
+        },
+        "label_reversion_short": {
+          "resolvable_bars": 1822,
+          "wins": 721,
+          "losses": 1101,
+          "base_rate": 0.3957
+        },
+        "label_breakout_long": {
+          "resolvable_bars": 1817,
+          "wins": 392,
+          "losses": 1425,
+          "base_rate": 0.2157
+        },
+        "label_breakout_short": {
+          "resolvable_bars": 1817,
+          "wins": 363,
+          "losses": 1454,
+          "base_rate": 0.1998
+        }
+      }
+    }
+  ],
+  "universe_totals": {
+    "label_trend_long": {
+      "resolvable_bars": 25862,
+      "wins": 11404,
+      "losses": 14458,
+      "base_rate": 0.441
+    },
+    "label_trend_short": {
+      "resolvable_bars": 25862,
+      "wins": 9749,
+      "losses": 16113,
+      "base_rate": 0.377
+    },
+    "label_reversion_long": {
+      "resolvable_bars": 26162,
+      "wins": 12136,
+      "losses": 14026,
+      "base_rate": 0.4639
+    },
+    "label_reversion_short": {
+      "resolvable_bars": 26162,
+      "wins": 10939,
+      "losses": 15223,
+      "base_rate": 0.4181
+    },
+    "label_breakout_long": {
+      "resolvable_bars": 26062,
+      "wins": 6298,
+      "losses": 19764,
+      "base_rate": 0.2417
+    },
+    "label_breakout_short": {
+      "resolvable_bars": 26062,
+      "wins": 5497,
+      "losses": 20565,
+      "base_rate": 0.2109
+    }
+  }
+}

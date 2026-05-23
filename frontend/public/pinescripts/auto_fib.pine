@@ -1,0 +1,85 @@
+//@version=6
+indicator("Lumare Auto-Fib", overlay=true, max_lines_count=500, max_labels_count=500)
+
+// ─── Inputs ─────────────────────────────────────────────────────────────────
+lookback    = input.int(60, "Lookback Period", minval=10, maxval=500, tooltip="Number of bars to find swing high/low")
+showExt     = input.bool(true, "Show Extensions", tooltip="Show fib extension levels above the high")
+showLabels  = input.bool(true, "Show Price Labels")
+lineStyle   = input.string("Dashed", "Line Style", options=["Solid", "Dashed", "Dotted"])
+lineWidth   = input.int(1, "Line Width", minval=1, maxval=4)
+
+// Colors
+col_0       = input.color(color.new(#e05252, 0), "0% (High)")
+col_236     = input.color(color.new(#f59e0b, 0), "23.6%")
+col_382     = input.color(color.new(#f59e0b, 0), "38.2%")
+col_500     = input.color(color.new(#22c55e, 0), "50%")
+col_618     = input.color(color.new(#22c55e, 0), "61.8%")
+col_786     = input.color(color.new(#3b82f6, 0), "78.6%")
+col_100     = input.color(color.new(#3b82f6, 0), "100% (Low)")
+col_ext127  = input.color(color.new(#8b5cf6, 0), "127.2% Ext")
+col_ext162  = input.color(color.new(#ec4899, 0), "161.8% Ext")
+col_ext200  = input.color(color.new(#ef4444, 0), "200% Ext")
+
+// ─── Find Swing High & Low ──────────────────────────────────────────────────
+swingHigh = ta.highest(high, lookback)
+swingLow  = ta.lowest(low, lookback)
+diff      = swingHigh - swingLow
+
+// ─── Fib Levels ─────────────────────────────────────────────────────────────
+fib_0    = swingHigh                          // 0% = High
+fib_236  = swingHigh - diff * 0.236
+fib_382  = swingHigh - diff * 0.382
+fib_500  = swingHigh - diff * 0.500
+fib_618  = swingHigh - diff * 0.618
+fib_786  = swingHigh - diff * 0.786
+fib_100  = swingLow                           // 100% = Low
+
+// Extensions (above the high)
+fib_ext127 = swingHigh + diff * 0.272
+fib_ext162 = swingHigh + diff * 0.618
+fib_ext200 = swingHigh + diff * 1.000
+
+// ─── Line Style ─────────────────────────────────────────────────────────────
+ls = lineStyle == "Solid" ? line.style_solid : lineStyle == "Dashed" ? line.style_dashed : line.style_dotted
+
+// ─── Draw Lines ─────────────────────────────────────────────────────────────
+// Only draw on the last bar to avoid cluttering
+if barstate.islast
+    // Clear previous drawings
+    for l in line.all
+        line.delete(l)
+    for lb in label.all
+        label.delete(lb)
+
+    // Helper function via inline drawing
+    _draw(float price, color col, string txt) =>
+        ln = line.new(bar_index - lookback, price, bar_index + 20, price, color=col, style=ls, width=lineWidth)
+        if showLabels
+            label.new(bar_index + 22, price, text=txt + " $" + str.tostring(price, format.mintick),
+                       color=color.new(color.black, 100), textcolor=col, style=label.style_label_left, size=size.small)
+        ln
+
+    // Retracement levels
+    _draw(fib_0,    col_0,     "0%")
+    _draw(fib_236,  col_236,   "23.6%")
+    _draw(fib_382,  col_382,   "38.2%")
+    _draw(fib_500,  col_500,   "50%")
+    _draw(fib_618,  col_618,   "61.8%")
+    _draw(fib_786,  col_786,   "78.6%")
+    _draw(fib_100,  col_100,   "100%")
+
+    // Extension levels
+    if showExt
+        _draw(fib_ext127, col_ext127, "127.2%")
+        _draw(fib_ext162, col_ext162, "161.8%")
+        _draw(fib_ext200, col_ext200, "200%")
+
+// ─── Plot invisible lines for alerts ────────────────────────────────────────
+plot(fib_618, "Fib 61.8%", color=color.new(color.green, 100))
+plot(fib_382, "Fib 38.2%", color=color.new(color.orange, 100))
+plot(fib_500, "Fib 50%",   color=color.new(color.yellow, 100))
+
+// ─── Alerts ─────────────────────────────────────────────────────────────────
+alertcondition(ta.cross(close, fib_618), "Price crossed 61.8% Fib", "{{ticker}} crossed the 61.8% Fibonacci level at {{close}}")
+alertcondition(ta.cross(close, fib_382), "Price crossed 38.2% Fib", "{{ticker}} crossed the 38.2% Fibonacci level at {{close}}")
+alertcondition(ta.cross(close, fib_500), "Price crossed 50% Fib",   "{{ticker}} crossed the 50% Fibonacci level at {{close}}")

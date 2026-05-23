@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Scanner scoring weights, per category. Each category block must sum to 1.0.
+# Canonical components are required; `extras.*` are optional and only count
+# when a detector emits that extra key.
+#
+# These are STARTING defaults, not calibrated values. Calibration tunes the
+# GRADE thresholds, not the scoring weights. If changing weights, re-run
+# every calibration downstream.
+# ---------------------------------------------------------------------------
+
+swing:
+  pattern_cleanliness: 0.40
+  volume_profile:      0.20
+  trend_context:       0.20
+  relative_strength:   0.15
+  liquidity:           0.05
+
+day:
+  pattern_cleanliness: 0.15
+  volume_profile:      0.30   # RVOL + block prints dominate intraday
+  trend_context:       0.10
+  relative_strength:   0.20
+  liquidity:           0.25
+
+premarket:
+  pattern_cleanliness: 0.10
+  volume_profile:      0.35
+  trend_context:       0.10
+  relative_strength:   0.20
+  liquidity:           0.25
+
+momentum:
+  pattern_cleanliness: 0.15
+  volume_profile:      0.15
+  trend_context:       0.25
+  relative_strength:   0.35
+  liquidity:           0.10
+
+earnings:
+  pattern_cleanliness: 0.20
+  volume_profile:      0.20
+  trend_context:       0.15
+  relative_strength:   0.15
+  liquidity:           0.10
+  extras:
+    earnings_quality:  0.20
+
+intelligence:
+  pattern_cleanliness: 0.15
+  volume_profile:      0.15
+  trend_context:       0.15
+  relative_strength:   0.15
+  liquidity:           0.15
+  extras:
+    signal_conviction: 0.25
+
+longterm:
+  pattern_cleanliness: 0.10
+  volume_profile:      0.05
+  trend_context:       0.15
+  relative_strength:   0.10
+  liquidity:           0.10
+  extras:
+    fundamental_quality: 0.50
+
+reference:
+  # The reference category hosts the trivial detector used to prove the
+  # calibration pipeline end-to-end. `pattern_cleanliness` and `liquidity`
+  # are effectively constants for a fired reference detection (1.0 when it
+  # fires on a lumare7 symbol), so giving them non-trivial weight just adds
+  # noise to the ordering. Concentrate weight on `trend_context`, which
+  # carries the real gradient signal.
+  pattern_cleanliness: 0.05
+  volume_profile:      0.05
+  trend_context:       0.80
+  relative_strength:   0.05
+  liquidity:           0.05

@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "interval_minutes": 15,
+  "universe": "default",
+  "custom_symbols": null,
+  "min_score": 65.0,
+  "dedupe_hours": 24.0,
+  "quiet_hours_utc": null,
+  "timeframe": "1d",
+  "notes": "Proactive signal scanner. When enabled, posts signal.fired events to your notification channels (Discord/SMS) each time a setup scores at or above min_score. Respects dedupe_hours so you don't spam."
+}

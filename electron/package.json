@@ -1,0 +1,78 @@
+{
+  "name": "lumare",
+  "version": "0.1.0",
+  "description": "Lumare — Capital Intelligence Platform",
+  "main": "main.js",
+  "author": "Nate",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "bundle-runtimes": "node bundle-runtimes.js",
+    "package": "node bundle-runtimes.js && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^41.1.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.lumare.app",
+    "productName": "Lumare",
+    "directories": {
+      "output": "../dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend",
+        "to": "frontend",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!__pycache__/**",
+          "!*.pyc"
+        ]
+      },
+      {
+        "from": "../.env",
+        "to": ".env"
+      },
+      {
+        "from": "runtimes/python",
+        "to": "runtimes/python"
+      },
+      {
+        "from": "runtimes/node",
+        "to": "runtimes/node"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lumare"
+    }
+  }
+}

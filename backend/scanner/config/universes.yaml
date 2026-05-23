@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# Named symbol universes. Each list is a SNAPSHOT — not a live index feed —
+# committed for reproducibility. Calibration runs pin the universe snapshot
+# at run time via the date the yaml was last updated (tracked by git).
+#
+# Empty lists raise on `resolve()` so silent no-ops can't happen. Populate
+# sp500 / russell1000 from a committed CSV snapshot before using them.
+# ---------------------------------------------------------------------------
+
+lumare7:
+  # The 7-equity working set matching backend/core/asset_profiles.py tuning.
+  - SPY
+  - QQQ
+  - AAPL
+  - MSFT
+  - NVDA
+  - GOOGL
+  - TSLA
+
+lumare_extended:
+  # Full equity list from backend/config/settings.py InstrumentConfig.
+  - SPY
+  - QQQ
+  - VOO
+  - AAPL
+  - TSLA
+  - NVDA
+  - AMZN
+  - MSFT
+  - META
+  - GOOGL
+  - WMT
+  - CRWD
+  - RKLB
+  - LMT
+  - KTOS
+  - MU
+  - GLD
+  - COIN
+  - HOOD
+  - PLTR
+  - BKSY
+  - DOCN
+  - PL
+  - SMR
+  - AMD
+  - AVGO
+  - JPM
+  - XOM
+
+# Empty placeholders — resolve() refuses to use these until populated.
+sp500:
+russell1000:

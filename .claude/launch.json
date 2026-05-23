@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lumare-frontend",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "C:\\Users\\natej\\Lumare\\frontend",
+      "env": {
+        "PATH": "C:\\Program Files\\nodejs;${PATH}"
+      },
+      "port": 3000,
+      "autoPort": true
+    },
+    {
+      "name": "lumare-preview",
+      "runtimeExecutable": "C:\\Users\\natej\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "runtimeArgs": ["-m", "http.server", "3333", "--directory", "preview"],
+      "port": 3333
+    }
+  ]
+}

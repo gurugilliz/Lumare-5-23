@@ -1,0 +1,133 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# LUMARE — .gitignore
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ─── SECRETS — NEVER commit these ──────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.production
+*.pem
+*.key
+**/credentials.json
+**/secrets.json
+config/*.local.json
+
+# ─── Local databases & state ───────────────────────────────────────────────
+data/lumare.db
+data/lumare.db-journal
+data/*.sqlite
+data/*.sqlite-journal
+data/*.db
+data/*.db-journal
+data/tv_alerts.jsonl
+data_collab/
+
+# ─── User state / personal trading activity — NEVER commit ─────────────────
+data/.enc_key
+data/brokers.json
+data/agent_recommendations.jsonl
+data/paper_orders.jsonl
+data/notifications.jsonl
+data/cron_runs.jsonl
+data/cron_dedupe.json
+data/user_preferences.json
+
+# ─── Logs ──────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Backtest outputs (regenerated, large) ─────────────────────────────────
+backtest_*.json
+backtest_v2_*_visual.json
+backtest_v3_*.json
+
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.venv/
+.venv_*/
+venv/
+venv_*/
+env/
+ENV/
+
+# ─── SQLite auxiliary files ────────────────────────────────────────────────
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+
+# ─── Node / Next.js ────────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+.cache/
+.turbo/
+.pnp.*
+.yarn/cache
+.yarn/install-state.gz
+
+# ─── Electron build output ─────────────────────────────────────────────────
+electron/dist/
+electron/out/
+electron-builds/
+*.dmg
+*.exe
+*.AppImage
+*.snap
+
+# ─── Editor / IDE ──────────────────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.recommended.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── macOS ─────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ─── Windows ───────────────────────────────────────────────────────────────
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ─── Linux ─────────────────────────────────────────────────────────────────
+*~
+.directory
+.Trash-*
+
+# ─── Misc ──────────────────────────────────────────────────────────────────
+tree.txt
+.npm
+.eslintcache
+coverage/
+.nyc_output
+*.tsbuildinfo
+.next/cache
+preview/

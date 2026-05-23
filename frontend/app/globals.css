@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ─── Theme tokens ────────────────────────────────────────────────
+ * Runtime theme switching via ``<html data-theme="light">``.
+ * Default (no attribute) = DARK (Robinhood vibe).
+ *
+ * Every UI color below is defined as a CSS variable in :root / light
+ * override, and then re-exported through @theme so Tailwind utilities
+ * like `bg-bg-primary` pick up whichever theme is active. Changing
+ * the attribute triggers a single-paint re-render — no page reload.
+ */
+
+:root {
+  /* DARK — near-black, Robinhood-style. Punchier gain green, cleaner loss red. */
+  --bg-primary:      #050505;
+  --bg-card:         #0e0e0e;
+  --bg-elevated:     #171717;
+  --text-primary:    #ffffff;
+  --text-secondary:  #a1a1aa;
+  --text-tertiary:   #71717a;
+  --border-color:    #1f1f1f;
+  --accent:          #3b82f6;
+  --profit:          #00d26a;
+  --loss:            #ff453a;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  /* LIGHT — Composer / Lululemon vibe. Off-white bg, clean whites on cards,
+   * muted borders, deep-emerald gains, deep-red losses. Typography does the
+   * work; minimal chrome. */
+  --bg-primary:      #fafafa;
+  --bg-card:         #ffffff;
+  --bg-elevated:     #f4f4f5;
+  --text-primary:    #09090b;
+  --text-secondary:  #52525b;
+  --text-tertiary:   #a1a1aa;
+  --border-color:    #e4e4e7;
+  --accent:          #0891b2;
+  --profit:          #059669;
+  --loss:            #dc2626;
+
+  color-scheme: light;
+}
+
+/* ─── Tailwind v4 theme bridge ──────────────────────────────────────
+ * Exposes the CSS vars above as Tailwind color tokens so utility
+ * classes (bg-bg-primary, text-profit, border-border, etc.) resolve
+ * to whichever theme the <html data-theme> attribute specifies. */
+@theme {
+  --color-bg-primary:     var(--bg-primary);
+  --color-bg-card:        var(--bg-card);
+  --color-bg-elevated:    var(--bg-elevated);
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary:  var(--text-tertiary);
+  --color-border:         var(--border-color);
+  --color-accent:         var(--accent);
+  --color-profit:         var(--profit);
+  --color-loss:           var(--loss);
+
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-body:    var(--font-inter), sans-serif;
+  --font-mono:    var(--font-space-mono), monospace;
+
+  --radius-card:   12px;
+  --radius-button: 8px;
+  --radius-chip:   6px;
+}
+
+/* ─── Base ────────────────────────────────────────────────── */
+
+html, body {
+  background-color: var(--bg-primary);
+  color:            var(--text-primary);
+  transition:       background-color 200ms ease, color 200ms ease;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar — subtle, theme-aware */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb  { background: color-mix(in srgb, var(--text-tertiary) 60%, transparent); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--text-primary);
+}
+
+.font-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Interactive affordances ─────────────────────────────── */
+
+.card-hover {
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--text-tertiary) 50%, var(--border-color));
+}
+
+.glass-card {
+  background: color-mix(in srgb, var(--bg-card) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+.glow-profit { box-shadow: 0 0 20px color-mix(in srgb, var(--profit) 15%, transparent); }
+.glow-loss   { box-shadow: 0 0 20px color-mix(in srgb, var(--loss)   15%, transparent); }
+
+/* ─── Animations ──────────────────────────────────────────── */
+
+@keyframes fadeIn   { from { opacity: 0; transform: translateY(4px); }  to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.animate-fade-in  { animation: fadeIn  300ms ease forwards; }
+.animate-slide-up { animation: slideUp 400ms ease-out forwards; }
+.pulse-live       { animation: pulseDot 2s ease-in-out infinite; }

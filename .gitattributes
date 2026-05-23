@@ -1,0 +1,48 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# LUMARE — Line ending policy
+# ═══════════════════════════════════════════════════════════════════════════
+# Ensures the same source code looks identical on Windows + macOS + Linux.
+# Without this, you get noisy "every line changed" diffs when switching OS.
+
+# Default: normalize all text files to LF in the repo
+*               text=auto eol=lf
+
+# Source code — always LF
+*.ts            text eol=lf
+*.tsx           text eol=lf
+*.js            text eol=lf
+*.jsx           text eol=lf
+*.json          text eol=lf
+*.py            text eol=lf
+*.md            text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.html          text eol=lf
+*.css           text eol=lf
+*.scss          text eol=lf
+*.sh            text eol=lf
+*.pine          text eol=lf
+.env.example    text eol=lf
+
+# Windows-only scripts — must stay CRLF or cmd.exe breaks
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.ps1           text eol=crlf
+
+# Binary — never touch
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.ico           binary
+*.svg           text eol=lf
+*.woff          binary
+*.woff2         binary
+*.ttf           binary
+*.eot           binary
+*.pdf           binary
+*.zip           binary
+*.tar           binary
+*.gz            binary
+*.db            binary
+*.sqlite        binary

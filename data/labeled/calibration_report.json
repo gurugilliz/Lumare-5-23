@@ -1,0 +1,813 @@
+{
+  "generated_at": "2026-04-18T16:36:57.254222+00:00",
+  "total_rows": 26262,
+  "scored_rows": 20148,
+  "tickers": [
+    "AAPL",
+    "AMZN",
+    "BTC_USD",
+    "DIA",
+    "ETH_USD",
+    "GLD",
+    "GOOGL",
+    "IWM",
+    "META",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SOXL",
+    "SPY",
+    "TLT",
+    "TSLA",
+    "XLE",
+    "XLF",
+    "XLK",
+    "XLV"
+  ],
+  "per_label": {
+    "label_breakout_long": {
+      "n": 19968,
+      "base_rate": 0.2405,
+      "overall_hit_rate": 0.2405,
+      "brier_score": 0.1964,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.31,
+        "std": 11.66,
+        "p50": 20.6,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.8,
+        "p99": 50.3
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14790,
+          "hit_rate": 0.2373,
+          "edge_vs_base": -0.0032
+        },
+        {
+          "range": "[30,45)",
+          "n": 4379,
+          "hit_rate": 0.2446,
+          "edge_vs_base": 0.004
+        },
+        {
+          "range": "[45,55)",
+          "n": 752,
+          "hit_rate": 0.2832,
+          "edge_vs_base": 0.0427
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.1915,
+          "edge_vs_base": -0.049
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.6,
+          "n": 10094,
+          "hit_rate": 0.2387,
+          "edge_vs_base": -0.0019
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5066,
+          "hit_rate": 0.2499,
+          "edge_vs_base": 0.0094
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2015,
+          "hit_rate": 0.2625,
+          "edge_vs_base": 0.022
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.8,
+          "n": 1002,
+          "hit_rate": 0.2695,
+          "edge_vs_base": 0.0289
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.3,
+          "n": 201,
+          "hit_rate": 0.2488,
+          "edge_vs_base": 0.0082
+        }
+      ]
+    },
+    "label_breakout_short": {
+      "n": 19968,
+      "base_rate": 0.2036,
+      "overall_hit_rate": 0.2036,
+      "brier_score": 0.1753,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.31,
+        "std": 11.66,
+        "p50": 20.6,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.8,
+        "p99": 50.3
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14790,
+          "hit_rate": 0.2019,
+          "edge_vs_base": -0.0017
+        },
+        {
+          "range": "[30,45)",
+          "n": 4379,
+          "hit_rate": 0.2135,
+          "edge_vs_base": 0.0099
+        },
+        {
+          "range": "[45,55)",
+          "n": 752,
+          "hit_rate": 0.1715,
+          "edge_vs_base": -0.0321
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.3404,
+          "edge_vs_base": 0.1368
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.6,
+          "n": 10094,
+          "hit_rate": 0.2071,
+          "edge_vs_base": 0.0034
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5066,
+          "hit_rate": 0.2094,
+          "edge_vs_base": 0.0058
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2015,
+          "hit_rate": 0.1891,
+          "edge_vs_base": -0.0145
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.8,
+          "n": 1002,
+          "hit_rate": 0.1876,
+          "edge_vs_base": -0.016
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.3,
+          "n": 201,
+          "hit_rate": 0.2388,
+          "edge_vs_base": 0.0352
+        }
+      ]
+    },
+    "label_reversion_long": {
+      "n": 20058,
+      "base_rate": 0.4645,
+      "overall_hit_rate": 0.4645,
+      "brier_score": 0.3221,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.28,
+        "std": 11.66,
+        "p50": 20.6,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.7,
+        "p99": 50.24
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14872,
+          "hit_rate": 0.4684,
+          "edge_vs_base": 0.0039
+        },
+        {
+          "range": "[30,45)",
+          "n": 4387,
+          "hit_rate": 0.4472,
+          "edge_vs_base": -0.0172
+        },
+        {
+          "range": "[45,55)",
+          "n": 752,
+          "hit_rate": 0.4973,
+          "edge_vs_base": 0.0329
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.2979,
+          "edge_vs_base": -0.1666
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.6,
+          "n": 10119,
+          "hit_rate": 0.4558,
+          "edge_vs_base": -0.0087
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5072,
+          "hit_rate": 0.4515,
+          "edge_vs_base": -0.013
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2016,
+          "hit_rate": 0.4836,
+          "edge_vs_base": 0.0192
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.7,
+          "n": 1011,
+          "hit_rate": 0.4886,
+          "edge_vs_base": 0.0242
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.24,
+          "n": 201,
+          "hit_rate": 0.4478,
+          "edge_vs_base": -0.0167
+        }
+      ]
+    },
+    "label_reversion_short": {
+      "n": 20058,
+      "base_rate": 0.4142,
+      "overall_hit_rate": 0.4142,
+      "brier_score": 0.291,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.28,
+        "std": 11.66,
+        "p50": 20.6,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.7,
+        "p99": 50.24
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14872,
+          "hit_rate": 0.4091,
+          "edge_vs_base": -0.0051
+        },
+        {
+          "range": "[30,45)",
+          "n": 4387,
+          "hit_rate": 0.4322,
+          "edge_vs_base": 0.018
+        },
+        {
+          "range": "[45,55)",
+          "n": 752,
+          "hit_rate": 0.3976,
+          "edge_vs_base": -0.0166
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.617,
+          "edge_vs_base": 0.2028
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.6,
+          "n": 10119,
+          "hit_rate": 0.4241,
+          "edge_vs_base": 0.0099
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5072,
+          "hit_rate": 0.4306,
+          "edge_vs_base": 0.0164
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2016,
+          "hit_rate": 0.4062,
+          "edge_vs_base": -0.0079
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.7,
+          "n": 1011,
+          "hit_rate": 0.4095,
+          "edge_vs_base": -0.0047
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.24,
+          "n": 201,
+          "hit_rate": 0.4328,
+          "edge_vs_base": 0.0186
+        }
+      ]
+    },
+    "label_scalp_long": {
+      "n": 20058,
+      "base_rate": 0.5861,
+      "overall_hit_rate": 0.5861,
+      "brier_score": 0.3907,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.28,
+        "std": 11.66,
+        "p50": 20.6,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.7,
+        "p99": 50.24
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14872,
+          "hit_rate": 0.5912,
+          "edge_vs_base": 0.0051
+        },
+        {
+          "range": "[30,45)",
+          "n": 4387,
+          "hit_rate": 0.5708,
+          "edge_vs_base": -0.0153
+        },
+        {
+          "range": "[45,55)",
+          "n": 752,
+          "hit_rate": 0.5824,
+          "edge_vs_base": -0.0036
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.4468,
+          "edge_vs_base": -0.1392
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.6,
+          "n": 10119,
+          "hit_rate": 0.5762,
+          "edge_vs_base": -0.0098
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5072,
+          "hit_rate": 0.5698,
+          "edge_vs_base": -0.0163
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2016,
+          "hit_rate": 0.5799,
+          "edge_vs_base": -0.0062
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.7,
+          "n": 1011,
+          "hit_rate": 0.5747,
+          "edge_vs_base": -0.0114
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.24,
+          "n": 201,
+          "hit_rate": 0.5473,
+          "edge_vs_base": -0.0388
+        }
+      ]
+    },
+    "label_scalp_short": {
+      "n": 20058,
+      "base_rate": 0.5451,
+      "overall_hit_rate": 0.5451,
+      "brier_score": 0.3639,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.28,
+        "std": 11.66,
+        "p50": 20.6,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.7,
+        "p99": 50.24
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14872,
+          "hit_rate": 0.5418,
+          "edge_vs_base": -0.0033
+        },
+        {
+          "range": "[30,45)",
+          "n": 4387,
+          "hit_rate": 0.5562,
+          "edge_vs_base": 0.0111
+        },
+        {
+          "range": "[45,55)",
+          "n": 752,
+          "hit_rate": 0.5386,
+          "edge_vs_base": -0.0066
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.6596,
+          "edge_vs_base": 0.1145
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.6,
+          "n": 10119,
+          "hit_rate": 0.5514,
+          "edge_vs_base": 0.0063
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5072,
+          "hit_rate": 0.5558,
+          "edge_vs_base": 0.0107
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2016,
+          "hit_rate": 0.5491,
+          "edge_vs_base": 0.004
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.7,
+          "n": 1011,
+          "hit_rate": 0.546,
+          "edge_vs_base": 0.0009
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.24,
+          "n": 201,
+          "hit_rate": 0.5572,
+          "edge_vs_base": 0.0121
+        }
+      ]
+    },
+    "label_trend_long": {
+      "n": 19788,
+      "base_rate": 0.4449,
+      "overall_hit_rate": 0.4449,
+      "brier_score": 0.309,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.35,
+        "std": 11.65,
+        "p50": 20.8,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.8,
+        "p99": 50.3
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14643,
+          "hit_rate": 0.4425,
+          "edge_vs_base": -0.0025
+        },
+        {
+          "range": "[30,45)",
+          "n": 4350,
+          "hit_rate": 0.4439,
+          "edge_vs_base": -0.001
+        },
+        {
+          "range": "[45,55)",
+          "n": 748,
+          "hit_rate": 0.5107,
+          "edge_vs_base": 0.0658
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.2553,
+          "edge_vs_base": -0.1896
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.8,
+          "n": 9896,
+          "hit_rate": 0.4454,
+          "edge_vs_base": 0.0005
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5033,
+          "hit_rate": 0.4522,
+          "edge_vs_base": 0.0073
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2001,
+          "hit_rate": 0.4763,
+          "edge_vs_base": 0.0313
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.8,
+          "n": 997,
+          "hit_rate": 0.4925,
+          "edge_vs_base": 0.0476
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.3,
+          "n": 200,
+          "hit_rate": 0.47,
+          "edge_vs_base": 0.0251
+        }
+      ]
+    },
+    "label_trend_short": {
+      "n": 19788,
+      "base_rate": 0.3699,
+      "overall_hit_rate": 0.3699,
+      "brier_score": 0.2669,
+      "score_distribution": {
+        "min": 0.0,
+        "max": 63.2,
+        "mean": 22.35,
+        "std": 11.65,
+        "p50": 20.8,
+        "p75": 30.3,
+        "p90": 39.0,
+        "p95": 43.8,
+        "p99": 50.3
+      },
+      "bands_fixed_value": [
+        {
+          "range": "[0,30)",
+          "n": 14643,
+          "hit_rate": 0.3672,
+          "edge_vs_base": -0.0027
+        },
+        {
+          "range": "[30,45)",
+          "n": 4350,
+          "hit_rate": 0.3834,
+          "edge_vs_base": 0.0136
+        },
+        {
+          "range": "[45,55)",
+          "n": 748,
+          "hit_rate": 0.3342,
+          "edge_vs_base": -0.0356
+        },
+        {
+          "range": "[55,65)",
+          "n": 47,
+          "hit_rate": 0.5106,
+          "edge_vs_base": 0.1408
+        },
+        {
+          "range": "[65,75)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[75,85)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        },
+        {
+          "range": "[85,101)",
+          "n": 0,
+          "hit_rate": null,
+          "edge_vs_base": null
+        }
+      ],
+      "bands_by_quantile": [
+        {
+          "quantile": "top_50pct",
+          "score_threshold": 20.8,
+          "n": 9896,
+          "hit_rate": 0.3757,
+          "edge_vs_base": 0.0058
+        },
+        {
+          "quantile": "top_25pct",
+          "score_threshold": 30.3,
+          "n": 5033,
+          "hit_rate": 0.3781,
+          "edge_vs_base": 0.0082
+        },
+        {
+          "quantile": "top_9pct",
+          "score_threshold": 39.0,
+          "n": 2001,
+          "hit_rate": 0.3523,
+          "edge_vs_base": -0.0175
+        },
+        {
+          "quantile": "top_5pct",
+          "score_threshold": 43.8,
+          "n": 997,
+          "hit_rate": 0.3521,
+          "edge_vs_base": -0.0178
+        },
+        {
+          "quantile": "top_1pct",
+          "score_threshold": 50.3,
+          "n": 200,
+          "hit_rate": 0.35,
+          "edge_vs_base": -0.0199
+        }
+      ]
+    }
+  }
+}

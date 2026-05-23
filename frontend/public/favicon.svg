@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#080808"/>
+  <rect x="8" y="8" width="240" height="240" rx="42" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+  <!-- L shape -->
+  <path d="M72 60 L72 175 L165 175" fill="none" stroke="#3b82f6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrow pointing up-right from the L -->
+  <path d="M145 115 L185 75" fill="none" stroke="#22c55e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M160 72 L188 72 L188 100" fill="none" stroke="#22c55e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

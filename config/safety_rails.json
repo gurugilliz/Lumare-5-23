@@ -1,0 +1,9 @@
+{
+  "per_trade_notional_max": 10000.0,
+  "daily_loss_cap": -2000.0,
+  "daily_trade_count_max": 50,
+  "symbol_block_list": [],
+  "live_enabled": false,
+  "circuit_breaker": false,
+  "notes": "Safety rails for order submission. live_enabled=false blocks all non-paper orders. circuit_breaker=true blocks ALL orders. Reload is automatic on next check (no server restart)."
+}
