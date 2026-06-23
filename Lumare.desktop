@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Lumare
+Comment=Launch the Lumare trading platform
+Exec=/home/user/Lumare-5-23/Lumare.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Finance;
+StartupNotify=true
