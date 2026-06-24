@@ -5895,3 +5895,273 @@ def _extract_backtest_summary(result, req: BacktestRequest) -> BacktestResultSum
         calmar_ratio=_safe_float(metrics.get("calmar_ratio") or metrics.get("calmar")),
         status="completed",
     )
+
+
+# ═══════════════════════════════════════════════════════════
+# Options Picks Log — log suggestions, track outcomes
+# ═══════════════════════════════════════════════════════════
+
+def _options_db_path() -> str:
+    if _engine is not None and hasattr(_engine, "settings") and hasattr(_engine.settings, "db_path"):
+        return _engine.settings.db_path
+    return os.path.join(_ROOT, "data", "lumare.db")
+
+
+def _get_options_conn():
+    import sqlite3 as _sqlite3
+    db = _options_db_path()
+    os.makedirs(os.path.dirname(db), exist_ok=True)
+    conn = _sqlite3.connect(db, timeout=30.0)
+    conn.row_factory = _sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL")
+    # Ensure table exists (idempotent)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS options_picks_log (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            pick_id         TEXT    NOT NULL UNIQUE,
+            ticker          TEXT    NOT NULL,
+            option_type     TEXT    NOT NULL,
+            is_otm          INTEGER NOT NULL DEFAULT 1,
+            strike          REAL    NOT NULL,
+            expiry          TEXT    NOT NULL,
+            dte_at_log      INTEGER NOT NULL,
+            score           REAL    NOT NULL,
+            mid_price       REAL    NOT NULL,
+            underlying_price REAL   NOT NULL,
+            delta           REAL,
+            gamma           REAL,
+            theta           REAL,
+            vega            REAL,
+            iv              REAL,
+            iv_rank         REAL,
+            volume          INTEGER,
+            open_interest   INTEGER,
+            breakeven       REAL,
+            score_breakdown TEXT,
+            logged_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            status          TEXT    NOT NULL DEFAULT 'OPEN',
+            exit_price      REAL,
+            exit_underlying_price REAL,
+            resolved_at     TEXT,
+            pnl_pct         REAL,
+            notes           TEXT
+        )
+    """)
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_opts_ticker ON options_picks_log(ticker)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_opts_status ON options_picks_log(status)")
+    conn.commit()
+    return conn
+
+
+class OptionsPickLogRequest(BaseModel):
+    ticker: str
+    option_type: str                   # CALL or PUT
+    is_otm: bool = True
+    strike: float
+    expiry: str                        # YYYY-MM-DD
+    dte_at_log: int
+    score: float
+    mid_price: float
+    underlying_price: float
+    delta: Optional[float] = None
+    gamma: Optional[float] = None
+    theta: Optional[float] = None
+    vega: Optional[float] = None
+    iv: Optional[float] = None
+    iv_rank: Optional[float] = None
+    volume: Optional[int] = None
+    open_interest: Optional[int] = None
+    breakeven: Optional[float] = None
+    score_breakdown: Optional[dict] = None
+    notes: Optional[str] = None
+
+
+class OptionsPickResolveRequest(BaseModel):
+    status: str              # WIN, LOSS, EXPIRED, CANCELLED
+    exit_price: Optional[float] = None
+    exit_underlying_price: Optional[float] = None
+    notes: Optional[str] = None
+
+
+@app.post("/api/options/picks/log", tags=["Options"])
+async def log_options_pick(body: OptionsPickLogRequest):
+    """Log an options suggestion from the engine for backtest tracking."""
+    import uuid, json as _json
+    pick_id = f"opt-{uuid.uuid4().hex[:12]}"
+    conn = _get_options_conn()
+    try:
+        conn.execute("""
+            INSERT INTO options_picks_log
+              (pick_id, ticker, option_type, is_otm, strike, expiry, dte_at_log,
+               score, mid_price, underlying_price, delta, gamma, theta, vega,
+               iv, iv_rank, volume, open_interest, breakeven, score_breakdown, notes)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (
+            pick_id,
+            body.ticker.upper(),
+            body.option_type.upper(),
+            1 if body.is_otm else 0,
+            body.strike,
+            body.expiry,
+            body.dte_at_log,
+            body.score,
+            body.mid_price,
+            body.underlying_price,
+            body.delta,
+            body.gamma,
+            body.theta,
+            body.vega,
+            body.iv,
+            body.iv_rank,
+            body.volume,
+            body.open_interest,
+            body.breakeven,
+            _json.dumps(body.score_breakdown) if body.score_breakdown else None,
+            body.notes,
+        ))
+        conn.commit()
+        return {"pick_id": pick_id, "status": "logged"}
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    finally:
+        conn.close()
+
+
+@app.get("/api/options/picks", tags=["Options"])
+async def list_options_picks(
+    status: Optional[str] = Query(None, description="Filter: OPEN, WIN, LOSS, EXPIRED, CANCELLED"),
+    ticker: Optional[str] = Query(None),
+    limit: int = Query(200, ge=1, le=1000),
+):
+    """List logged options picks, newest first."""
+    conn = _get_options_conn()
+    try:
+        q = "SELECT * FROM options_picks_log WHERE 1=1"
+        params: list = []
+        if status:
+            q += " AND status = ?"
+            params.append(status.upper())
+        if ticker:
+            q += " AND ticker = ?"
+            params.append(ticker.upper())
+        q += " ORDER BY logged_at DESC LIMIT ?"
+        params.append(limit)
+        rows = conn.execute(q, params).fetchall()
+        return {"picks": [dict(r) for r in rows], "total": len(rows)}
+    finally:
+        conn.close()
+
+
+@app.post("/api/options/picks/{pick_id}/resolve", tags=["Options"])
+async def resolve_options_pick(pick_id: str, body: OptionsPickResolveRequest):
+    """Mark a pick as WIN / LOSS / EXPIRED / CANCELLED and record the exit price."""
+    valid_statuses = {"WIN", "LOSS", "EXPIRED", "CANCELLED"}
+    if body.status.upper() not in valid_statuses:
+        raise HTTPException(status_code=400, detail=f"status must be one of {valid_statuses}")
+
+    conn = _get_options_conn()
+    try:
+        row = conn.execute(
+            "SELECT * FROM options_picks_log WHERE pick_id = ?", (pick_id,)
+        ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Pick not found")
+
+        # Calculate P&L % if exit_price provided
+        pnl_pct = None
+        if body.exit_price is not None and row["mid_price"] and row["mid_price"] > 0:
+            pnl_pct = (body.exit_price - row["mid_price"]) / row["mid_price"] * 100
+
+        conn.execute("""
+            UPDATE options_picks_log
+            SET status = ?, exit_price = ?, exit_underlying_price = ?,
+                resolved_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+                pnl_pct = ?,
+                notes = COALESCE(?, notes)
+            WHERE pick_id = ?
+        """, (
+            body.status.upper(),
+            body.exit_price,
+            body.exit_underlying_price,
+            pnl_pct,
+            body.notes,
+            pick_id,
+        ))
+        conn.commit()
+        return {"pick_id": pick_id, "status": body.status.upper(), "pnl_pct": pnl_pct}
+    finally:
+        conn.close()
+
+
+@app.get("/api/options/picks/stats", tags=["Options"])
+async def options_picks_stats():
+    """
+    Aggregate backtest stats across all logged options picks.
+    Returns overall win rate + breakdown by score tier (A 80-100, B 60-79, C <60).
+    """
+    import json as _json
+    conn = _get_options_conn()
+    try:
+        rows = conn.execute("SELECT * FROM options_picks_log").fetchall()
+        picks = [dict(r) for r in rows]
+
+        total = len(picks)
+        open_count = sum(1 for p in picks if p["status"] == "OPEN")
+        resolved = [p for p in picks if p["status"] not in ("OPEN", "CANCELLED")]
+
+        wins = [p for p in resolved if p["status"] == "WIN"]
+        losses = [p for p in resolved if p["status"] == "LOSS"]
+        expired = [p for p in resolved if p["status"] == "EXPIRED"]
+
+        win_rate = len(wins) / len(resolved) if resolved else None
+        pnls = [p["pnl_pct"] for p in resolved if p["pnl_pct"] is not None]
+        avg_return = sum(pnls) / len(pnls) if pnls else None
+
+        # Score tier breakdown
+        def tier(score):
+            if score >= 80: return "A"
+            if score >= 60: return "B"
+            return "C"
+
+        tier_stats = {}
+        for t_label in ("A", "B", "C"):
+            tier_picks = [p for p in resolved if tier(p["score"]) == t_label]
+            tier_wins = [p for p in tier_picks if p["status"] == "WIN"]
+            tier_pnls = [p["pnl_pct"] for p in tier_picks if p["pnl_pct"] is not None]
+            tier_stats[t_label] = {
+                "label": {"A": "Strong (80-100)", "B": "Moderate (60-79)", "C": "Weak (<60)"}[t_label],
+                "total": len(tier_picks),
+                "wins": len(tier_wins),
+                "win_rate": len(tier_wins) / len(tier_picks) if tier_picks else None,
+                "avg_return_pct": sum(tier_pnls) / len(tier_pnls) if tier_pnls else None,
+            }
+
+        # Per-ticker summary
+        tickers_seen = list(dict.fromkeys(p["ticker"] for p in picks))
+        per_ticker = {}
+        for sym in tickers_seen:
+            sym_resolved = [p for p in resolved if p["ticker"] == sym]
+            sym_wins = [p for p in sym_resolved if p["status"] == "WIN"]
+            sym_pnls = [p["pnl_pct"] for p in sym_resolved if p["pnl_pct"] is not None]
+            per_ticker[sym] = {
+                "total": len([p for p in picks if p["ticker"] == sym]),
+                "resolved": len(sym_resolved),
+                "wins": len(sym_wins),
+                "win_rate": len(sym_wins) / len(sym_resolved) if sym_resolved else None,
+                "avg_return_pct": sum(sym_pnls) / len(sym_pnls) if sym_pnls else None,
+            }
+
+        return {
+            "total_picks": total,
+            "open": open_count,
+            "resolved": len(resolved),
+            "wins": len(wins),
+            "losses": len(losses),
+            "expired": len(expired),
+            "win_rate": win_rate,
+            "avg_return_pct": avg_return,
+            "by_score_tier": tier_stats,
+            "per_ticker": per_ticker,
+        }
+    finally:
+        conn.close()

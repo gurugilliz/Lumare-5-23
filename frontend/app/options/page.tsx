@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { usePriceStream } from "@/hooks/usePriceStream";
 import { DB, tColor, tSector, FALLBACK_PRICES } from "@/lib/concentration";
 import { useAppStore } from "@/store";
+import { OptionsPicksBacktest } from "@/components/OptionsPicksBacktest";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -1209,6 +1210,13 @@ function OptionsLabInner() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* ================================================================ */}
+      {/*  BACKTESTING                                                     */}
+      {/* ================================================================ */}
+      <div className="max-w-[1800px] mx-auto px-5 pb-10">
+        <OptionsPicksBacktest />
       </div>
     </div>
   );

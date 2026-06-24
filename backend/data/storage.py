@@ -212,6 +212,43 @@ CREATE TABLE IF NOT EXISTS performance_snapshots (
 );
 CREATE INDEX IF NOT EXISTS idx_performance_ts
     ON performance_snapshots(timestamp);
+
+-- Options picks log: every suggestion surfaced by the options engine
+CREATE TABLE IF NOT EXISTS options_picks_log (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    pick_id         TEXT    NOT NULL UNIQUE,
+    ticker          TEXT    NOT NULL,
+    option_type     TEXT    NOT NULL CHECK(option_type IN ('CALL', 'PUT')),
+    is_otm          INTEGER NOT NULL DEFAULT 1,     -- 1=OTM, 0=ITM/ATM
+    strike          REAL    NOT NULL,
+    expiry          TEXT    NOT NULL,               -- YYYY-MM-DD
+    dte_at_log      INTEGER NOT NULL,
+    score           REAL    NOT NULL,               -- 0-100 engine score
+    mid_price       REAL    NOT NULL,               -- option mid at log time
+    underlying_price REAL   NOT NULL,               -- spot at log time
+    delta           REAL,
+    gamma           REAL,
+    theta           REAL,
+    vega            REAL,
+    iv              REAL,
+    iv_rank         REAL,
+    volume          INTEGER,
+    open_interest   INTEGER,
+    breakeven       REAL,
+    score_breakdown TEXT,                           -- JSON: component scores
+    logged_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    -- Resolution fields (filled in when manually resolved)
+    status          TEXT    NOT NULL DEFAULT 'OPEN'
+                        CHECK(status IN ('OPEN', 'WIN', 'LOSS', 'EXPIRED', 'CANCELLED')),
+    exit_price      REAL,
+    exit_underlying_price REAL,
+    resolved_at     TEXT,
+    pnl_pct         REAL,                           -- (exit - entry) / entry * 100
+    notes           TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_options_picks_ticker ON options_picks_log(ticker);
+CREATE INDEX IF NOT EXISTS idx_options_picks_status ON options_picks_log(status);
+CREATE INDEX IF NOT EXISTS idx_options_picks_logged_at ON options_picks_log(logged_at);
 """
 
 
