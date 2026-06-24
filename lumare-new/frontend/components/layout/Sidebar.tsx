@@ -58,6 +58,7 @@ const tertiaryNav: NavItem[] = [
   { label: "Correlations", href: "/correlations", icon: GitBranch },
   { label: "Taxes", href: "/taxes", icon: Receipt },
   { label: "Journal", href: "/journal", icon: BookOpen },
+  { label: "Backtest", href: "/backtest", icon: Activity },
   { label: "Calendar", href: "/calendar", icon: Calendar },
   { label: "Alerts", href: "/alerts", icon: Bell },
 ];

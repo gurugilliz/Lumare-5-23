@@ -4700,3 +4700,74 @@ async def re_seed():
     engine = _get_re_engine()
     props = engine.seed_demo_properties()
     return {"status": "ok", "properties": props, "count": len(props)}
+
+
+# ═══════════════════════════════════════════════════════════
+# SIGNAL BACKTEST / FORWARD TRACKER
+# ═══════════════════════════════════════════════════════════
+
+@app.get("/api/backtest/options/report", tags=["Backtest"])
+async def backtest_options_report():
+    """
+    Full performance report for logged options signals.
+    Shows win rate, avg P&L, score-bucket breakdown, and open signals.
+    """
+    try:
+        from backend.backtest.options_backtester import get_backtest_report
+        return get_backtest_report()
+    except Exception as exc:
+        logger.error("Backtest report error: {}", exc)
+        raise HTTPException(500, detail=str(exc))
+
+
+@app.post("/api/backtest/options/log", tags=["Backtest"])
+async def backtest_options_log(request: Request):
+    """
+    Log current scanner output for a list of symbols as forward-tracking signals.
+    Body: {"symbols": ["AAPL", "TSLA", ...]}
+    """
+    try:
+        from backend.backtest.options_backtester import run_forward_log
+        body = await request.json()
+        symbols = body.get("symbols", [])
+        if not symbols:
+            raise HTTPException(400, detail="symbols list required")
+        result = run_forward_log(symbols, source="forward")
+        return result
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error("Forward log error: {}", exc)
+        raise HTTPException(500, detail=str(exc))
+
+
+@app.post("/api/backtest/options/resolve", tags=["Backtest"])
+async def backtest_options_resolve():
+    """
+    Check all expired open signals and record their outcomes.
+    Requires POLYGON_API_KEY for historical options prices.
+    """
+    try:
+        from backend.backtest.options_backtester import resolve_open_signals
+        resolved = resolve_open_signals()
+        return {"resolved": len(resolved), "outcomes": resolved}
+    except Exception as exc:
+        logger.error("Resolve error: {}", exc)
+        raise HTTPException(500, detail=str(exc))
+
+
+@app.post("/api/backtest/options/log-recommendation", tags=["Backtest"])
+async def backtest_log_single(request: Request):
+    """
+    Log a single options recommendation to the signal log.
+    Used by the frontend to log recommendations the user views.
+    Body: the recommendation object from the scanner.
+    """
+    try:
+        from backend.data.signal_logger import log_recommendation
+        rec = await request.json()
+        row_id = log_recommendation(rec, source="manual")
+        return {"status": "logged", "id": row_id}
+    except Exception as exc:
+        logger.error("Log single error: {}", exc)
+        raise HTTPException(500, detail=str(exc))
