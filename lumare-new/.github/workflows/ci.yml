@@ -1,0 +1,117 @@
+name: Lumare CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ─── Secret scanner ──────────────────────────────────────────
+  secrets-scan:
+    name: Secret scanner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ─── Backend: lint + typecheck + tests ───────────────────────
+  backend:
+    name: Backend (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff pytest pytest-asyncio pytest-cov
+
+      - name: Lint (ruff)
+        working-directory: backend
+        run: ruff check . --select E,F,W,I --ignore E501
+
+      - name: Run tests
+        working-directory: backend
+        env:
+          LUMARE_ENV: test
+          LUMARE_ALLOW_LIVE: "0"
+          DATABASE_URL: ":memory:"
+        run: |
+          python -m pytest tests/ -v --tb=short \
+            --cov=. --cov-report=term-missing \
+            -x 2>&1
+
+  # ─── Frontend: typecheck + lint ──────────────────────────────
+  frontend:
+    name: Frontend (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: TypeScript check
+        working-directory: frontend
+        run: npx tsc --noEmit
+
+      - name: ESLint
+        working-directory: frontend
+        run: npx next lint
+
+  # ─── Fake-data guard ─────────────────────────────────────────
+  no-fake-data:
+    name: No hardcoded performance numbers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for fabricated returns
+        run: |
+          # Fail if any source file contains suspiciously round fake-return strings
+          # Excludes docs/, tests/, and this workflow file itself.
+          BANNED_PATTERNS=(
+            '\+312%'
+            'Sharpe.*=.*[0-9]\.[0-9].*#.*fake'
+            'return.*=.*[0-9]{3}%.*#.*hardcoded'
+            'win_rate.*=.*0\.[789][0-9].*#.*placeholder'
+          )
+          FOUND=0
+          for pat in "${BANNED_PATTERNS[@]}"; do
+            if grep -rE "$pat" \
+              --include="*.py" --include="*.ts" --include="*.tsx" \
+              --exclude-dir=docs --exclude-dir=tests \
+              --exclude-dir=node_modules .; then
+              echo "FAIL: Found pattern: $pat"
+              FOUND=1
+            fi
+          done
+          if [ "$FOUND" -eq 1 ]; then exit 1; fi
+          echo "OK: No fabricated performance data found."

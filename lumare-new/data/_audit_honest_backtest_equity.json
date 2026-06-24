@@ -1,0 +1,28 @@
+{
+  "QQQ": {
+    "symbol": "QQQ",
+    "start_date": "2021-06-01",
+    "end_date": "2026-05-29",
+    "total_trades": 61,
+    "win_rate": 0.4098,
+    "profit_factor": 1.2022,
+    "sharpe": -0.8388,
+    "max_drawdown": 0.07286329130711978,
+    "validation_passed": false,
+    "run_at": "2026-06-10T16:35:59.811325+00:00",
+    "scoring_version": "weight_rebalancing_enabled_2026-05-31"
+  },
+  "SPY": {
+    "symbol": "SPY",
+    "start_date": "2021-06-01",
+    "end_date": "2026-05-29",
+    "total_trades": 52,
+    "win_rate": 0.3269,
+    "profit_factor": 0.8966,
+    "sharpe": -1.6488,
+    "max_drawdown": 0.08161487695812175,
+    "validation_passed": false,
+    "run_at": "2026-06-10T16:35:59.811325+00:00",
+    "scoring_version": "weight_rebalancing_enabled_2026-05-31"
+  }
+}

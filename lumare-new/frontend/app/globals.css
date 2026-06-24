@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #080808;
+  --color-bg-secondary: #0e0e0e;
+  --color-bg-card: #111111;
+  --color-bg-elevated: #1a1a1a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #888888;
+  --color-text-tertiary: #555555;
+  --color-border: #1e1e1e;
+  --color-border-subtle: #161616;
+  --color-accent: #333333;
+  --color-accent-hover: #2a2a2a;
+  --color-profit: #22c55e;
+  --color-loss: #e05252;
+  --color-warning: #f59e0b;
+
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-chip: 6px;
+}
+
+/* Base styles */
+html {
+  background-color: #080808;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #ffffff;
+  background-color: #080808;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Hide scrollbar but keep scrollable — used for expiration strip */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Number font utility */
+.font-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card hover interaction */
+.card-hover {
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-1px);
+  border-color: #2a2a2a;
+}
+
+/* Subtle fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease forwards;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+/* P&L glow effects */
+.glow-profit {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.12);
+}
+
+.glow-loss {
+  box-shadow: 0 0 20px rgba(224, 82, 82, 0.12);
+}
+
+/* Live pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.pulse-live {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Slide up for staggered card entries */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 400ms ease-out forwards;
+}
+
+/* Bottom sheet slide-up */
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* ─── Terminal / Desktop Utilities ─────────────────────── */
+
+/* Dense data table rows */
+.data-row {
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background-color 100ms ease;
+}
+.data-row:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+/* Tabular numbers always mono */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* P&L color utilities */
+.text-pnl-positive { color: var(--color-profit); }
+.text-pnl-negative { color: var(--color-loss); }
+.text-pnl-neutral  { color: var(--color-text-secondary); }
+
+/* Keyboard focus ring — visible without mouse */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* Dense header for data-heavy sections */
+.section-header {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  padding-bottom: 0.5rem;
+}
+
+/* Ticker price animation */
+@keyframes tickUp {
+  0%   { color: var(--color-profit); }
+  100% { color: inherit; }
+}
+@keyframes tickDown {
+  0%   { color: var(--color-loss); }
+  100% { color: inherit; }
+}
+.tick-up   { animation: tickUp   800ms ease forwards; }
+.tick-down { animation: tickDown 800ms ease forwards; }
+
+/* Status badge */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.live    { background-color: var(--color-profit); animation: pulse-dot 2s ease-in-out infinite; }
+.status-dot.offline { background-color: var(--color-loss); }
+.status-dot.warning { background-color: var(--color-warning); }
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-effect {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}

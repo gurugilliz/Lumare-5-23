@@ -1,0 +1,47 @@
+repos:
+  # ─── Secrets ──────────────────────────────────────────────────────
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.2
+    hooks:
+      - id: gitleaks
+
+  # ─── Python ───────────────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.4
+    hooks:
+      - id: ruff
+        args: [--select, "E,F,W,I", --ignore, "E501"]
+        files: ^backend/
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: no-commit-to-branch
+        args: [--branch, main]
+        stages: [commit]
+      - id: detect-private-key
+
+  # ─── TypeScript / Frontend ────────────────────────────────────────
+  - repo: local
+    hooks:
+      - id: tsc
+        name: TypeScript check
+        entry: bash -c 'cd frontend && npx tsc --noEmit'
+        language: system
+        types: [file]
+        files: ^frontend/.*\.(ts|tsx)$
+        pass_filenames: false
+
+  # ─── Fake-data guard ──────────────────────────────────────────────
+  - repo: local
+    hooks:
+      - id: no-fake-performance
+        name: No hardcoded performance numbers
+        entry: bash -c 'if grep -rE "\+[0-9]{3}%.*return|Sharpe.*fake|win_rate.*placeholder" --include="*.py" --include="*.ts" --include="*.tsx" --exclude-dir=docs --exclude-dir=tests --exclude-dir=node_modules .; then echo "FAIL: fabricated performance data found"; exit 1; fi'
+        language: system
+        pass_filenames: false

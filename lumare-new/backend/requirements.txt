@@ -1,0 +1,47 @@
+# LUMARE — Macro Intelligence Engine Dependencies
+# Verified working on Python 3.11–3.14
+
+# Data & Computation
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+
+# Technical Analysis — custom indicators in backend/core/, no external TA lib needed
+
+# HTTP / API Clients
+requests>=2.31
+httpx>=0.24
+websockets>=11.0
+
+# Database
+# sqlite3 — built-in, no install needed
+
+# Backtesting
+# (custom replay engine — no external framework)
+
+# Exchange APIs
+ccxt>=4.0          # Blowfin and other exchanges
+alpaca-py>=0.13    # Alpaca equities
+yfinance>=0.2.36   # Yahoo Finance equities data
+
+# Anthropic Claude
+anthropic>=0.25
+
+# FRED Macro Data
+fredapi>=0.5
+
+# Scheduling / Async
+# asyncio — built-in, no install needed
+schedule>=1.2
+
+# Logging
+loguru>=0.7
+
+# Web Framework / API
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.0
+pyjwt>=2.8          # JWT verification for multi-tenant auth (backend/api/auth.py)
+
+# Environment
+python-dotenv>=1.0

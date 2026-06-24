@@ -1,0 +1,208 @@
+{
+  "combined": {
+    "trend": {
+      "n": 113,
+      "mean_score_winners": 78.5,
+      "mean_score_losers": 76.9,
+      "separation": 1.55,
+      "point_biserial_r": 0.047,
+      "pnl_correlation": 0.045,
+      "winrate_when_strong_gt60": 0.378,
+      "n_strong": 98,
+      "winrate_when_weak_lt40": 0.333,
+      "n_weak": 3
+    },
+    "momentum": {
+      "n": 113,
+      "mean_score_winners": 82.9,
+      "mean_score_losers": 85.1,
+      "separation": -2.28,
+      "point_biserial_r": -0.086,
+      "pnl_correlation": -0.054,
+      "winrate_when_strong_gt60": 0.374,
+      "n_strong": 107,
+      "winrate_when_weak_lt40": null,
+      "n_weak": 0
+    },
+    "structure": {
+      "n": 113,
+      "mean_score_winners": 44.2,
+      "mean_score_losers": 41.2,
+      "separation": 2.99,
+      "point_biserial_r": 0.191,
+      "pnl_correlation": 0.185,
+      "winrate_when_strong_gt60": 1.0,
+      "n_strong": 2,
+      "winrate_when_weak_lt40": 0.28,
+      "n_weak": 25
+    },
+    "flow": {
+      "n": 113,
+      "mean_score_winners": 50.0,
+      "mean_score_losers": 50.0,
+      "separation": 0.0,
+      "point_biserial_r": null,
+      "pnl_correlation": null,
+      "winrate_when_strong_gt60": null,
+      "n_strong": 0,
+      "winrate_when_weak_lt40": null,
+      "n_weak": 0
+    },
+    "macro": {
+      "n": 113,
+      "mean_score_winners": 51.1,
+      "mean_score_losers": 53.0,
+      "separation": -1.89,
+      "point_biserial_r": -0.084,
+      "pnl_correlation": -0.026,
+      "winrate_when_strong_gt60": 0.294,
+      "n_strong": 34,
+      "winrate_when_weak_lt40": 0.667,
+      "n_weak": 3
+    },
+    "_meta": {
+      "total_trades": 113,
+      "trades_with_components": 113
+    }
+  },
+  "per_symbol": {
+    "QQQ": {
+      "trend": {
+        "n": 61,
+        "mean_score_winners": 77.0,
+        "mean_score_losers": 74.6,
+        "separation": 2.42,
+        "point_biserial_r": 0.069,
+        "pnl_correlation": 0.053,
+        "winrate_when_strong_gt60": 0.42,
+        "n_strong": 50,
+        "winrate_when_weak_lt40": 0.333,
+        "n_weak": 3
+      },
+      "momentum": {
+        "n": 61,
+        "mean_score_winners": 80.0,
+        "mean_score_losers": 83.9,
+        "separation": -3.89,
+        "point_biserial_r": -0.133,
+        "pnl_correlation": -0.045,
+        "winrate_when_strong_gt60": 0.421,
+        "n_strong": 57,
+        "winrate_when_weak_lt40": null,
+        "n_weak": 0
+      },
+      "structure": {
+        "n": 61,
+        "mean_score_winners": 44.4,
+        "mean_score_losers": 41.5,
+        "separation": 2.92,
+        "point_biserial_r": 0.17,
+        "pnl_correlation": 0.153,
+        "winrate_when_strong_gt60": 1.0,
+        "n_strong": 2,
+        "winrate_when_weak_lt40": 0.385,
+        "n_weak": 13
+      },
+      "flow": {
+        "n": 61,
+        "mean_score_winners": 50.0,
+        "mean_score_losers": 50.0,
+        "separation": 0.0,
+        "point_biserial_r": null,
+        "pnl_correlation": null,
+        "winrate_when_strong_gt60": null,
+        "n_strong": 0,
+        "winrate_when_weak_lt40": null,
+        "n_weak": 0
+      },
+      "macro": {
+        "n": 61,
+        "mean_score_winners": 51.6,
+        "mean_score_losers": 52.4,
+        "separation": -0.76,
+        "point_biserial_r": -0.041,
+        "pnl_correlation": -0.025,
+        "winrate_when_strong_gt60": 0.333,
+        "n_strong": 15,
+        "winrate_when_weak_lt40": null,
+        "n_weak": 0
+      },
+      "_meta": {
+        "total_trades": 61,
+        "trades_with_components": 61
+      }
+    },
+    "SPY": {
+      "trend": {
+        "n": 52,
+        "mean_score_winners": 80.6,
+        "mean_score_losers": 79.3,
+        "separation": 1.3,
+        "point_biserial_r": 0.045,
+        "pnl_correlation": 0.056,
+        "winrate_when_strong_gt60": 0.333,
+        "n_strong": 48,
+        "winrate_when_weak_lt40": null,
+        "n_weak": 0
+      },
+      "momentum": {
+        "n": 52,
+        "mean_score_winners": 87.1,
+        "mean_score_losers": 86.4,
+        "separation": 0.63,
+        "point_biserial_r": 0.029,
+        "pnl_correlation": -0.04,
+        "winrate_when_strong_gt60": 0.32,
+        "n_strong": 50,
+        "winrate_when_weak_lt40": null,
+        "n_weak": 0
+      },
+      "structure": {
+        "n": 52,
+        "mean_score_winners": 43.9,
+        "mean_score_losers": 41.0,
+        "separation": 2.97,
+        "point_biserial_r": 0.222,
+        "pnl_correlation": 0.247,
+        "winrate_when_strong_gt60": null,
+        "n_strong": 0,
+        "winrate_when_weak_lt40": 0.167,
+        "n_weak": 12
+      },
+      "flow": {
+        "n": 52,
+        "mean_score_winners": 50.0,
+        "mean_score_losers": 50.0,
+        "separation": 0.0,
+        "point_biserial_r": null,
+        "pnl_correlation": null,
+        "winrate_when_strong_gt60": null,
+        "n_strong": 0,
+        "winrate_when_weak_lt40": null,
+        "n_weak": 0
+      },
+      "macro": {
+        "n": 52,
+        "mean_score_winners": 50.3,
+        "mean_score_losers": 53.6,
+        "separation": -3.28,
+        "point_biserial_r": -0.122,
+        "pnl_correlation": -0.028,
+        "winrate_when_strong_gt60": 0.263,
+        "n_strong": 19,
+        "winrate_when_weak_lt40": 0.667,
+        "n_weak": 3
+      },
+      "_meta": {
+        "total_trades": 52,
+        "trades_with_components": 52
+      }
+    }
+  },
+  "symbols": [
+    "QQQ",
+    "SPY"
+  ],
+  "start": "2021-06-01",
+  "end": "2026-05-29"
+}

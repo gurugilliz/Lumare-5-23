@@ -1,0 +1,28 @@
+{
+  "BTCUSDT": {
+    "symbol": "BTCUSDT",
+    "start_date": "2024-01-01",
+    "end_date": "2026-05-31",
+    "total_trades": 187,
+    "win_rate": 0.2727,
+    "profit_factor": 0.6665,
+    "sharpe": -1.9581,
+    "max_drawdown": 0.3381326995843799,
+    "validation_passed": false,
+    "run_at": "2026-06-10T16:43:47.813366+00:00",
+    "scoring_version": "weight_rebalancing_enabled_2026-05-31"
+  },
+  "ETHUSDT": {
+    "symbol": "ETHUSDT",
+    "start_date": "2024-01-01",
+    "end_date": "2026-05-31",
+    "total_trades": 192,
+    "win_rate": 0.3333,
+    "profit_factor": 0.916,
+    "sharpe": -0.7694,
+    "max_drawdown": 0.22277176395895176,
+    "validation_passed": false,
+    "run_at": "2026-06-10T16:43:47.813366+00:00",
+    "scoring_version": "weight_rebalancing_enabled_2026-05-31"
+  }
+}
