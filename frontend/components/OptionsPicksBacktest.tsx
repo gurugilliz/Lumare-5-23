@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import {
   BarChart3, CheckCircle2, XCircle, Clock, Loader2, RefreshCw,
   TrendingUp, TrendingDown, AlertCircle, ChevronDown, ChevronUp,
-  Plus, X,
+  Plus, X, Zap,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 
@@ -39,6 +39,11 @@ interface OptionsPick {
   resolved_at: string | null;
   pnl_pct: number | null;
   notes: string | null;
+  source?: string | null;
+  option_ticker?: string | null;
+  last_mark_price?: number | null;
+  last_mark_pnl_pct?: number | null;
+  last_marked_at?: string | null;
 }
 
 interface TierStats {
@@ -347,6 +352,7 @@ export function OptionsPicksBacktest() {
   const [showLogModal, setShowLogModal] = useState(false);
   const [resolvePick, setResolvePick] = useState<OptionsPick | null>(null);
   const [expandedTickers, setExpandedTickers] = useState(false);
+  const [running, setRunning] = useState<"log" | "resolve" | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -381,6 +387,22 @@ export function OptionsPicksBacktest() {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <button
+            onClick={async () => { setRunning("log"); await apiFetch("/api/options/picks/run-now", { method: "POST" }); await load(); setRunning(null); }}
+            disabled={running !== null}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#22c55e]/15 hover:bg-[#22c55e]/25 border border-[#22c55e]/25 text-[#22c55e] text-xs font-mono font-semibold rounded transition-colors disabled:opacity-50"
+            title="Generate today's Best OTM Calls from real data and auto-log them"
+          >
+            {running === "log" ? <Loader2 size={11} className="animate-spin" /> : <Zap size={11} />} Run picks now
+          </button>
+          <button
+            onClick={async () => { setRunning("resolve"); await apiFetch("/api/options/picks/resolve-now", { method: "POST" }); await load(); setRunning(null); }}
+            disabled={running !== null}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/60 text-xs font-mono font-semibold rounded transition-colors disabled:opacity-50"
+            title="Re-mark open picks from real Polygon prices and settle any expired"
+          >
+            {running === "resolve" ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />} Resolve P&L
+          </button>
           <button
             onClick={() => setShowLogModal(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-[#8b5cf6]/20 hover:bg-[#8b5cf6]/30 border border-[#8b5cf6]/30 text-[#8b5cf6] text-xs font-mono font-semibold rounded transition-colors"
@@ -575,11 +597,17 @@ export function OptionsPicksBacktest() {
                         <td className="text-right px-3 py-2.5"><ScoreBadge score={pick.score} /></td>
                         <td className="text-right px-3 py-2.5 font-mono text-white/80">${pick.mid_price.toFixed(2)}</td>
                         <td className="text-right px-3 py-2.5 font-mono text-white/60">
-                          {pick.exit_price != null ? `$${pick.exit_price.toFixed(2)}` : "—"}
+                          {pick.exit_price != null
+                            ? `$${pick.exit_price.toFixed(2)}`
+                            : pick.last_mark_price != null
+                              ? <span title={`live mark ${pick.last_marked_at ? "as of " + fmtDate(pick.last_marked_at) : ""}`} className="text-white/50">${pick.last_mark_price.toFixed(2)}*</span>
+                              : "—"}
                         </td>
                         <td className="text-right px-3 py-2.5 font-mono font-semibold"
-                          style={{ color: pick.pnl_pct != null ? (pick.pnl_pct >= 0 ? "#22c55e" : "#e05252") : "#6b7280" }}>
-                          {fmtPct(pick.pnl_pct)}
+                          style={{ color: (() => { const v = pick.status === "OPEN" ? pick.last_mark_pnl_pct : pick.pnl_pct; return v != null ? (v >= 0 ? "#22c55e" : "#e05252") : "#6b7280"; })() }}>
+                          {pick.status === "OPEN"
+                            ? (pick.last_mark_pnl_pct != null ? `${fmtPct(pick.last_mark_pnl_pct)}*` : "—")
+                            : fmtPct(pick.pnl_pct)}
                         </td>
                         <td className="text-center px-3 py-2.5"><StatusBadge status={pick.status} /></td>
                         <td className="text-right px-5 py-2.5">
@@ -605,9 +633,11 @@ export function OptionsPicksBacktest() {
             <div className="flex items-start gap-2">
               <AlertCircle size={12} className="text-amber-400 mt-0.5 flex-shrink-0" />
               <p className="text-[11px] text-white/50 leading-relaxed">
-                <b className="text-white/70">How this works:</b> Every options suggestion surfaced by the engine is logged here with its score, Greeks, and entry mid price at the time of the recommendation.
-                As picks expire or are closed, mark them WIN / LOSS / EXPIRED with the exit price — the system calculates P&L % and builds the verifiable track record above.
+                <b className="text-white/70">How this works:</b> The daily cron generates the Best OTM Calls from real Polygon data and auto-logs each pick here with its score, Greeks, and entry mid price.
+                Each day the resolver re-prices every open contract from Polygon and records a live mark (P&amp;L shown with a <span className="font-mono">*</span> is an unrealized daily mark, not a closed result).
+                At expiry, picks settle from the real underlying close into WIN / LOSS / EXPIRED with final P&amp;L %.
                 Score tier accuracy shows whether higher-scored picks (80+) genuinely outperform lower-scored ones over time.
+                Use <span className="font-mono text-[#22c55e]">Run picks now</span> / <span className="font-mono">Resolve P&amp;L</span> to trigger either job manually.
               </p>
             </div>
           </div>

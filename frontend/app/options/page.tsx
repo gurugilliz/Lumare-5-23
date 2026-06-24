@@ -6,6 +6,7 @@ import { usePriceStream } from "@/hooks/usePriceStream";
 import { DB, tColor, tSector, FALLBACK_PRICES } from "@/lib/concentration";
 import { useAppStore } from "@/store";
 import { OptionsPicksBacktest } from "@/components/OptionsPicksBacktest";
+import { OtmCallSuggestions } from "@/components/OtmCallSuggestions";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -751,6 +752,11 @@ function OptionsLabInner() {
       </div>
 
       <div className="max-w-[1800px] mx-auto px-5 py-6 space-y-6">
+
+        {/* ================================================================ */}
+        {/*  BEST OTM CALLS — real-data ranked suggestions                   */}
+        {/* ================================================================ */}
+        <OtmCallSuggestions />
 
         {/* ================================================================ */}
         {/*  CHAIN OVERVIEW CARDS                                            */}

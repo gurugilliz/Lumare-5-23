@@ -236,8 +236,14 @@ CREATE TABLE IF NOT EXISTS options_picks_log (
     open_interest   INTEGER,
     breakeven       REAL,
     score_breakdown TEXT,                           -- JSON: component scores
+    source          TEXT,                           -- 'auto-cron' | 'manual' | ...
+    option_ticker   TEXT,                           -- OCC ticker, e.g. O:NVDA250717C00220000
     logged_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-    -- Resolution fields (filled in when manually resolved)
+    -- Daily mark fields (unrealized P&L while still open)
+    last_mark_price REAL,
+    last_mark_pnl_pct REAL,
+    last_marked_at  TEXT,
+    -- Resolution fields (filled in at expiry or when manually resolved)
     status          TEXT    NOT NULL DEFAULT 'OPEN'
                         CHECK(status IN ('OPEN', 'WIN', 'LOSS', 'EXPIRED', 'CANCELLED')),
     exit_price      REAL,

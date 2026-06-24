@@ -22,6 +22,7 @@ from backend.data.storage import Storage
 from backend.data.aggregator import DataAggregator
 from backend.data.crypto_feed import CryptoFeed
 from backend.data.equities_feed import EquitiesFeed
+from backend.data.options_feed import OptionsFeed
 from backend.data.macro_feed import MacroFeed
 
 from backend.core.regime_engine import RegimeClassifier
@@ -82,6 +83,7 @@ class LumareEngine:
         # Data feeds
         self.crypto_feed = CryptoFeed()
         self.equities_feed = EquitiesFeed()
+        self.options_feed = OptionsFeed()
         self.macro_feed = MacroFeed(self.settings)
         self.aggregator = DataAggregator(
             settings=self.settings,

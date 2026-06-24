@@ -118,6 +118,14 @@ async def lifespan(app: FastAPI):
             start_agent_cron()
         except Exception as exc:
             logger.warning("agent_cron startup skipped: %s", exc)
+
+        # Options daily pick-log + P&L resolver (disabled by default — opt-in
+        # via config/options_cron.json).
+        try:
+            from backend.scheduler import start_options_cron
+            start_options_cron()
+        except Exception as exc:
+            logger.warning("options_cron startup skipped: %s", exc)
     except Exception as exc:
         logger.error(f"Failed to initialize LumareEngine: {exc}")
         _engine = None
@@ -131,6 +139,11 @@ async def lifespan(app: FastAPI):
     try:
         from backend.scheduler import stop_agent_cron
         await stop_agent_cron()
+    except Exception:
+        pass
+    try:
+        from backend.scheduler import stop_options_cron
+        await stop_options_cron()
     except Exception:
         pass
     logger.info("Lumare API shutting down")
@@ -5938,7 +5951,12 @@ def _get_options_conn():
             open_interest   INTEGER,
             breakeven       REAL,
             score_breakdown TEXT,
+            source          TEXT,
+            option_ticker   TEXT,
             logged_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            last_mark_price REAL,
+            last_mark_pnl_pct REAL,
+            last_marked_at  TEXT,
             status          TEXT    NOT NULL DEFAULT 'OPEN',
             exit_price      REAL,
             exit_underlying_price REAL,
@@ -5949,6 +5967,17 @@ def _get_options_conn():
     """)
     conn.execute("CREATE INDEX IF NOT EXISTS idx_opts_ticker ON options_picks_log(ticker)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_opts_status ON options_picks_log(status)")
+    # Migrate older DBs that predate the daily-mark / source columns.
+    _cols = {r[1] for r in conn.execute("PRAGMA table_info(options_picks_log)").fetchall()}
+    for _c, _ddl in [
+        ("source", "ALTER TABLE options_picks_log ADD COLUMN source TEXT"),
+        ("option_ticker", "ALTER TABLE options_picks_log ADD COLUMN option_ticker TEXT"),
+        ("last_mark_price", "ALTER TABLE options_picks_log ADD COLUMN last_mark_price REAL"),
+        ("last_mark_pnl_pct", "ALTER TABLE options_picks_log ADD COLUMN last_mark_pnl_pct REAL"),
+        ("last_marked_at", "ALTER TABLE options_picks_log ADD COLUMN last_marked_at TEXT"),
+    ]:
+        if _c not in _cols:
+            conn.execute(_ddl)
     conn.commit()
     return conn
 
@@ -6165,3 +6194,93 @@ async def options_picks_stats():
         }
     finally:
         conn.close()
+
+
+# Options universe for OTM-call suggestions (liquid optionable names).
+_OPTIONS_UNIVERSE = [
+    "NVDA", "AAPL", "MSFT", "META", "TSLA", "AMZN", "GOOGL", "AMD",
+    "INTC", "AMC", "SOFI", "MSTR", "SPY", "QQQ", "PLTR", "COIN",
+]
+
+
+@app.get("/api/options/suggestions", tags=["Options"])
+async def options_suggestions(
+    top_n: int = Query(7, ge=1, le=25),
+    min_dte: int = Query(7, ge=0, le=365),
+    max_dte: int = Query(60, ge=1, le=365),
+    universe: Optional[str] = Query(None, description="Comma-separated tickers; defaults to liquid optionable set"),
+):
+    """
+    The Best OTM Calls list — ranked from REAL Polygon options data.
+    No mock fallback: if real data is unavailable this returns 503 with a clear
+    reason rather than fabricating a chain.
+    """
+    from backend.core.options_picker import generate_otm_call_picks
+    from backend.data.options_feed import OptionsDataUnavailable
+
+    if _engine is None or getattr(_engine, "options_feed", None) is None:
+        raise HTTPException(status_code=503, detail="Engine/options feed not initialized")
+
+    syms = [s.strip().upper() for s in universe.split(",")] if universe else _OPTIONS_UNIVERSE
+    try:
+        result = await generate_otm_call_picks(
+            _engine.options_feed, syms, top_n=top_n, min_dte=min_dte, max_dte=max_dte,
+        )
+        return result
+    except OptionsDataUnavailable as exc:
+        raise HTTPException(status_code=503, detail=f"Real options data unavailable: {exc}")
+
+
+@app.get("/api/options/chain", tags=["Options"])
+async def options_chain(
+    underlying: str = Query(..., description="Underlying ticker, e.g. NVDA"),
+    expiry: Optional[str] = Query(None, description="Exact expiry YYYY-MM-DD"),
+    contract_type: Optional[str] = Query(None, description="call | put | (both)"),
+):
+    """
+    Live options chain snapshot from Polygon (real Greeks/IV/OI/quotes).
+    503 if real data can't be fetched — never synthetic.
+    """
+    from backend.data.options_feed import OptionsDataUnavailable
+
+    if _engine is None or getattr(_engine, "options_feed", None) is None:
+        raise HTTPException(status_code=503, detail="Engine/options feed not initialized")
+    try:
+        chain = await _engine.options_feed.get_chain_snapshot(
+            underlying, contract_type=contract_type, expiration_date=expiry, max_contracts=250,
+        )
+        return {"underlying": underlying.upper(), "expiry": expiry, "contracts": chain, "count": len(chain)}
+    except OptionsDataUnavailable as exc:
+        raise HTTPException(status_code=503, detail=f"Real options data unavailable: {exc}")
+
+
+@app.post("/api/options/picks/run-now", tags=["Options"])
+async def options_picks_run_now():
+    """Manually trigger the daily pick-log job (generate + auto-log today's picks)."""
+    from backend.scheduler.options_cron import run_daily_pick_log_once
+    try:
+        return await run_daily_pick_log_once(_engine)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@app.post("/api/options/picks/resolve-now", tags=["Options"])
+async def options_picks_resolve_now():
+    """Manually trigger the daily P&L resolver (re-mark open picks, settle expiries)."""
+    from backend.scheduler.options_cron import run_daily_pnl_resolve_once
+    try:
+        return await run_daily_pnl_resolve_once(_engine)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@app.get("/api/options/cron/config", tags=["Options"])
+async def options_cron_get_config():
+    from backend.scheduler.options_cron import load_options_cron_config
+    return load_options_cron_config()
+
+
+@app.put("/api/options/cron/config", tags=["Options"])
+async def options_cron_put_config(patch: dict):
+    from backend.scheduler.options_cron import save_options_cron_config
+    return save_options_cron_config(patch)

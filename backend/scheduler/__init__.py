@@ -17,6 +17,14 @@ from backend.scheduler.agent_cron import (
     load_recent_log as load_agent_cron_log,
     parse_severity as parse_agent_severity,
 )
+from backend.scheduler.options_cron import (
+    start_options_cron,
+    stop_options_cron,
+    run_daily_pick_log_once,
+    run_daily_pnl_resolve_once,
+    load_options_cron_config,
+    save_options_cron_config,
+)
 
 __all__ = [
     # scanner
@@ -35,4 +43,11 @@ __all__ = [
     "get_agent_cron_status",
     "load_agent_cron_log",
     "parse_agent_severity",
+    # options (daily pick-log + P&L resolver)
+    "start_options_cron",
+    "stop_options_cron",
+    "run_daily_pick_log_once",
+    "run_daily_pnl_resolve_once",
+    "load_options_cron_config",
+    "save_options_cron_config",
 ]
